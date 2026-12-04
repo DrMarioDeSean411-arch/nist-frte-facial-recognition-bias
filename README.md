@@ -11,6 +11,8 @@ Developed in conjunction with Chapter 3 ("Facial Recognition as Racial Recogniti
 > (4) An earlier notice wrongly implied that innovatrics_014 does not exist. It is listed in NIST's FRTE 1:1 Verification table (submitted 2025-03-13).
 > (5) IJB-A and Adience are evaluation benchmarks, not training sets.
 > (6) The 641-million photo figure is sourced to GAO-19-579T (2019).
+> (7) 5×, 56% and 4× figures previously attributed to Hinton and Cook (2021) are not in that article and have been removed.
+> (8) An earlier version said commercial systems were evaluated on IJB-A and Adience; they were evaluated on the Pilot Parliaments Benchmark. A claim about surveillance camera placement, not found on the cited Georgetown findings page, was removed.
 
 ---
 
@@ -32,7 +34,7 @@ The five visualizations below make this pattern operationally legible.
 | 2 | [FMR demographic heatmap →](https://DrMarioDeSean411-arch.github.io/nist-frte-facial-recognition-bias/frte_fmr_heatmap.html) | Regional false match rate ratios for three algorithms |
 | 3 | [Algorithm submission timeline →](https://DrMarioDeSean411-arch.github.io/nist-frte-facial-recognition-bias/frte_bias_persistence_timeline.html) | Annual submissions and the share with West African females 65–99 as highest-FMR group |
 | 4 | [Accuracy vs. equity scatter →](https://DrMarioDeSean411-arch.github.io/nist-frte-facial-recognition-bias/frte_accuracy_equity_scatter.html) | FNMR vs. Gini / Max/GeoMean with Pareto frontier |
-| 5 | [Compounding harm Sankey →](https://DrMarioDeSean411-arch.github.io/nist-frte-facial-recognition-bias/frte_compounding_harm_sankey.html) | Causal flow from biased policing → skewed training data → elevated FMR → more surveillance |
+| 5 | [Compounding harm Sankey →](https://DrMarioDeSean411-arch.github.io/nist-frte-facial-recognition-bias/frte_compounding_harm_sankey.html) | Proposed loop linking policing disparities and face recognition error disparities |
 
 ---
 
@@ -51,6 +53,8 @@ The five visualizations below make this pattern operationally legible.
 | innovatrics_013 | 0.00003 | 0.01304 | 389× |
 
 Earlier versions cited 358×, 1,878× and 276×. These equal the quotients of the rounded rates for qazsmartvisionai_003, recognito_001 and innovatrics_014 (0.02488 / 0.00009, from the table updated 2026-11-06). NIST's published Max/Min column differs from such quotients, presumably because it uses unrounded rates. Cite the NIST column where it exists.
+
+**Scope:** Each rate describes comparisons between people of the same sex, age group and region of birth. An estimate therefore applies to a database made up entirely of that group; a mixed database requires the cross-demographic matrix (NISTIR 8429, eqs. 33–35).
 
 **Methodological note:** The simplified binomial approximation is appropriate for illustration. Actual 1:N FPIR depends additionally on cross-demographic FMR, database composition, and search volume (NISTIR 8429, Annex B, eqs. 33–37). For algorithms that stabilize the tail of the impostor distribution, FPIR may not scale linearly with N.
 
@@ -82,7 +86,7 @@ Earlier versions cited 358×, 1,878× and 276×. These equal the quotients of th
 
 **File:** `frte_accuracy_equity_scatter.html`
 
-**What it does:** Plots NIST FRTE algorithms with overall FNMR on the X-axis (accuracy) and demographic inequity on the Y-axis. Users toggle between two inequity metrics: the Gini coefficient (SAIC/DHS measure, NISTIR 8429 eqs. 13–14) and the Max/GeoMean FNMR ratio (NIST's preferred leading measure, eqs. 10–11). A Pareto frontier marks the boundary of the best-achievable accuracy–equity tradeoff. An amber band marks the range observed among the most accurate submissions. A teal dashed line marks ideal parity.
+**What it does:** Plots NIST FRTE algorithms with overall FNMR on the X-axis (accuracy) and demographic inequity on the Y-axis. Users toggle between two inequity metrics: the Gini coefficient (SAIC/DHS measure, NISTIR 8429 eqs. 13–14) and the Max/GeoMean FNMR ratio (NIST's leading candidate measure, eqs. 10–11). A Pareto frontier marks the boundary of the best-achievable accuracy–equity tradeoff. An amber band marks the range observed among the most accurate submissions. A teal dashed line marks ideal parity.
 
 **Key finding shown:** Among the 56 algorithms with FNMR of 0.0016 or lower, Gini ranges from 0.07 to 0.13 and Max/GeoMean from 1.02 to 1.18. This is a single snapshot and does not by itself show change over time.
 
@@ -94,11 +98,11 @@ Earlier versions cited 358×, 1,878× and 276×. These equal the quotients of th
 
 **File:** `frte_compounding_harm_sankey.html`
 
-**What it does:** A Sankey flow diagram tracing the causal feedback loop described in Chapter 3: racially biased policing produces skewed mugshot databases → skewed databases become training data → training data bias produces elevated FMR for Black and Brown faces → elevated FMR generates more false investigative leads → more stops and arrests produce more mugshots. Node widths scale to cited statistics. Clicking any node opens a citation panel with the supporting source.
+**What it does:** A flow diagram of a proposed feedback loop discussed in Chapter 3. Solid arrows mark steps argued from the cited sources; dashed arrows mark links for which no direct evidence is cited. Node boxes are of fixed size and do not encode quantities. Clicking a node opens its source.
 
-**Key finding shown:** The bias documented in NIST's FMR data is not a self-contained technical failure. It is one node in a closed feedback loop grounded in documented policing disparities. Technical improvements to algorithms address one node; the loop itself remains intact.
+**Status of the argument:** The sources document individual nodes. None tests the loop as a whole, and none shows that mugshot databases or evaluation benchmarks determine what these algorithms learn.
 
-**Methodological note:** This diagram illustrates a causal argument made in the scholarly literature. Node width scaling uses cited statistics (Black Americans 5× more likely to be stopped; 56% of incarcerated population vs. 32% of U.S. population; 4× more likely to be arrested for cannabis possession; FBI access to 641M+ photos per GAO-19-579T). The Gender Shades node describes the composition of evaluation benchmarks used by Buolamwini & Gebru (2018) — IJB-A and Adience — not training sets; the diagram has been corrected to reflect this. Causal arrows represent relationships documented across multiple sources, not experimentally established direct causation.
+**Sources of figures:** 3.64× marijuana possession arrest disparity (ACLU, 2020); more than 641 million FBI-searchable photos, including 21 state databases (GAO-19-579T); IJB-A and Adience composition (Buolamwini & Gebru, 2018), who evaluated commercial systems on their separate Pilot Parliaments Benchmark.
 
 ---
 
@@ -112,7 +116,7 @@ Earlier versions cited 358×, 1,878× and 276×. These equal the quotients of th
 
 **FMR dataset:** False positive results computed from a subset of 195 billion impostor scores comparing disjoint sets of 442,019 and 441,517 high-quality visa-like portraits (NISTIR 8429, §4.1).
 
-**Dependencies:** Four visualizations use only inline SVG and vanilla JavaScript with no external dependencies. Two visualizations (`frte_false_positive_calculator.html` and `frte_accuracy_equity_scatter.html`) load Chart.js 4.4.1 from the cdnjs CDN at runtime; they require a network connection when first opened and will not render charts offline. All five support automatic dark mode via `prefers-color-scheme`.
+**Dependencies:** Four visualizations use only inline SVG, HTML, and vanilla JavaScript with no external dependencies. The scatter plot (`frte_accuracy_equity_scatter.html`) loads Chart.js 4.4.1 from the cdnjs CDN, so it needs a network connection to draw its chart.
 
 ---
 
@@ -123,6 +127,8 @@ Grother, P. (2022). *Face Recognition Vendor Test (FRVT) Part 8: Summarizing Dem
 National Institute of Standards and Technology. (2026). *FRTE 1:1 Verification — Demographic Differentials* [online table, updated 2026-11-06]. Retrieved December 3, 2026, from https://pages.nist.gov/frvt/html/frvt11.html
 
 National Institute of Standards and Technology. (2025). *Face recognition demographic differentials* [online table, updated 2025-03-05]. Retrieved December 3, 2026, from https://pages.nist.gov/frvt/html/frvt_demographics.html
+
+American Civil Liberties Union. (2020). *A tale of two countries: Racially targeted arrests in the era of marijuana reform*. https://www.aclu.org/publications/tale-two-countries-racially-targeted-arrests-era-marijuana-reform
 
 Buolamwini, J., & Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender classification. *Proceedings of Machine Learning Research, 81*, 1–15.
 
