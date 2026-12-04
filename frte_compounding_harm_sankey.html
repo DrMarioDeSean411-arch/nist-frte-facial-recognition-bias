@@ -289,7 +289,7 @@
       Buolamwini, J., &amp; Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender classification.
       <em>Proceedings of Machine Learning Research, 81</em>, 1–15.
       National Institute of Standards and Technology. (2026). <em>FRTE 1:1 Verification — Demographic Differentials</em>
-      [table updated 2025-12-11].
+      [table updated 2026-11-06].
       <a href="https://pages.nist.gov/frvt/html/frvt11.html" target="_blank" rel="noopener">pages.nist.gov/frvt/html/frvt11.html</a>.
       Grother, P. (2022). <em>NISTIR 8429: FRTE Part 8: Summarizing Demographic Differentials</em>.
       <a href="https://doi.org/10.6028/NIST.IR.8429" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.IR.8429</a>.
@@ -301,8 +301,8 @@
       Causal arrows represent relationships documented independently across multiple peer-reviewed sources.
       This diagram illustrates a structural argument grounded in documented co-occurrence and mechanism,
       not an experimentally established direct causal chain. Node statistics: 5× stop disparity (Hinton &amp; Cook, 2021);
-      56% incarceration share (Hinton &amp; Cook, 2021); 79–86% lighter-skinned training datasets (Buolamwini &amp; Gebru, 2018);
-      FMR disparity (NIST, 2026; magnitude under review — 1,878× figure from NISTIR 8429 pending re-verification); 641M+ photo database (U.S. Government Accountability Office, GAO-19-579T, 2019);
+      56% incarceration share (Hinton &amp; Cook, 2021); 79–86% lighter-skinned evaluation benchmarks (Buolamwini &amp; Gebru, 2018);
+      FMR disparity up to 3,304× for recognito_001 (NIST demographics table, updated 2025-03-05); 641M+ photo database (U.S. Government Accountability Office, GAO-19-579T, 2019);
       4× cannabis arrest disparity (Hinton &amp; Cook, 2021).
     </p>
   </footer>
@@ -332,8 +332,8 @@
     {
       title: 'Elevated FMR for Black and Brown faces',
       stat: 'documented',
-      body: 'NIST FRTE testing documents false match rate disparities between Eastern European males aged 35–50 and West African females aged 65–99 across algorithms submitted by independent developers with different architectures and training pipelines. This pattern has persisted across 95%+ of evaluated algorithms from 2017 through 2025. Note: a previously cited figure of 1,878× originated in NISTIR 8429 (Grother, 2022) and is currently being re-verified against per-algorithm NIST source tables before reinstatement.',
-      source: 'National Institute of Standards and Technology. (2026). FRTE 1:1 Verification Demographic Differentials [table updated 2025-03-05]. https://pages.nist.gov/frvt/html/frvt_demographics.html. / Grother, P. (2022). NISTIR 8429. https://doi.org/10.6028/NIST.IR.8429'
+      body: 'NIST FRTE testing documents false match rate disparities between Eastern European males aged 35–50 and West African females aged 65–99 For recognito_001, NIST reports a 3,304-fold ratio between the highest and lowest false match rates (table updated 2025-03-05). West African women aged 65–99 are the highest-FMR group for 643 of 669 algorithms (96.1%) in the table updated 2026-11-06.',
+      source: 'National Institute of Standards and Technology. FRTE demographics table (updated 2025-03-05), https://pages.nist.gov/frvt/html/frvt_demographics.html; FRTE 1:1 Verification table (updated 2026-11-06), https://pages.nist.gov/frvt/html/frvt11.html.'
     },
     {
       title: 'False investigative leads and wrongful arrests',
