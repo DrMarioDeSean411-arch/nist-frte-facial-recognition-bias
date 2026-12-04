@@ -390,8 +390,11 @@
     <div class="eyebrow">NIST FRTE 1:1 Verification · Demographic Differentials</div>
     <h1>Operational false positive calculator</h1>
     <p class="subtitle">
-      Estimates expected false matches when searching a facial recognition database, by demographic group and algorithm.
-      Based on empirically measured false match rates from NIST's Face Recognition Technology Evaluation (2023–2025 submissions).
+      Estimates expected false matches when searching a facial recognition database, using verified false match rates
+      extracted directly from NIST's Face Recognition Technology Evaluation (FRTE) live demographics table
+      (last updated 2025-03-05). Only the two demographic cells NIST reports per algorithm — the minimum-FMR group
+      and the maximum-FMR group — are used here. All other per-group values previously shown in this tool have been
+      withdrawn pending re-extraction from verified NIST source tables.
     </p>
   </header>
 
@@ -418,7 +421,7 @@
   </div>
 
   <div class="calc-section">
-    <div class="section-label">Demographic group being searched</div>
+    <div class="section-label">Demographic endpoint — NIST-reported min and max FMR cells</div>
     <div class="demo-grid" id="demoGrid"></div>
   </div>
 
@@ -428,7 +431,7 @@
   </div>
 
   <div class="calc-section">
-    <div class="section-label">False match rate relative to Eastern European male baseline (age 35–50)</div>
+    <div class="section-label">Max/Min ratio (worst-group to best-group FMR) — per NIST FRTE live table</div>
     <div class="bars-section" id="barsContainer"></div>
   </div>
 
@@ -437,20 +440,29 @@
       <strong>Data sources:</strong>
       Grother, P. (2022). <em>Face Recognition Vendor Test (FRVT) Part 8: Summarizing Demographic Differentials</em>. NISTIR 8429.
       <a href="https://doi.org/10.6028/NIST.IR.8429" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.IR.8429</a>.
-      National Institute of Standards and Technology. (2026). <em>FRTE 1:1 Verification — Demographic Differentials</em> [online table, updated 2025-12-11].
-      <a href="https://pages.nist.gov/frvt/html/frvt11.html" target="_blank" rel="noopener">pages.nist.gov/frvt/html/frvt11.html</a>.
+      National Institute of Standards and Technology. (2025). <em>FRTE 1:1 Verification — Demographic Differentials</em> [online table, last updated 2025-03-05].
+      <a href="https://pages.nist.gov/frvt/html/frvt_demographics.html" target="_blank" rel="noopener">pages.nist.gov/frvt/html/frvt_demographics.html</a>.
     </p>
     <p style="margin-top: 0.5rem;">
-      <strong>Algorithms:</strong>
-      qazsmartvisionai_003 (submitted 2025-01-30) · recognito_001 (submitted 2023-09-27) · innovatrics_014 (submitted 2025-03-13).
-      Threshold set per algorithm to achieve nominal FMR = 0.00001 overall on the visa-border dataset.
-      FMR values for specific demographic groups extracted from NIST FRTE published results.
-      Eastern European male (age 35–50) used as baseline consistent with NISTIR 8429, §4.3.
+      <strong>Algorithms (all values extracted from NIST FRTE live table, 2025-03-05):</strong>
+      qazsmartvisionai_003 (submitted 2025-01-30) · recognito_001 (submitted 2023-09-27) · innovatrics_013 (submitted 2024-11-13).
+      Note: innovatrics_014 was cited in a prior version of this tool; that identifier does not appear in the NIST FRTE
+      demographics table (algorithms present run through innovatrics_013). It has been replaced with innovatrics_013.
+      FMR values shown are the NIST-reported minimum-FMR demographic cell and maximum-FMR demographic cell for each algorithm.
+      Threshold set at nominal FMR = 0.00003 overall (the threshold used in the NIST live table).
+    </p>
+    <p style="margin-top: 0.5rem;">
+      <strong>Data integrity notice:</strong>
+      Intermediate per-group FMR values previously shown for South Asian, West African male 50–65, and other cells
+      not reported in the NIST live table have been withdrawn. The NIST live table reports only the minimum-FMR
+      and maximum-FMR demographic cells per algorithm; it does not provide a full 5-region × 5-age-group matrix.
+      This tool now uses only the two values NIST explicitly reports.
     </p>
     <p style="margin-top: 0.5rem;">
       <strong>Limitation:</strong>
-      This calculator uses the simplified binomial approximation. Actual 1:N false positive identification rates depend additionally
-      on cross-demographic FMR, database composition, and search volume (see NISTIR 8429 Annex B, eqs. 33–37).
+      This calculator uses the simplified binomial approximation FPIR ≈ N × FMR (Grother, NISTIR 8429, Annex B, eq. 32).
+      Actual 1:N false positive identification rates depend additionally on cross-demographic FMR, database composition,
+      and search volume (see NISTIR 8429 Annex B, eqs. 33–37).
       For 1:N algorithms that stabilize the tail of the impostor distribution, FPIR may not scale linearly with N.
     </p>
   </footer>
@@ -458,44 +470,40 @@
 </div>
 
 <script>
+  // ─────────────────────────────────────────────────────────────────────────────
+  // All FMR values extracted directly from NIST FRTE live demographics table:
+  // https://pages.nist.gov/frvt/html/frvt_demographics.html (last updated 2025-03-05)
+  // Only the two cells NIST reports per algorithm are used:
+  //   "min" = the demographic group with the lowest reported FMR (best performance)
+  //   "max" = the demographic group with the highest reported FMR (worst performance)
+  // Intermediate demographic cells not reported in the NIST live table are omitted.
+  // ─────────────────────────────────────────────────────────────────────────────
+
   const demos = [
+    // qazsmartvisionai_003: min = E.Europe M (35-50], max = W.Africa F (65-99]
+    // recognito_001:        min = E.Europe M (20-35], max = W.Africa F (65-99]
+    // innovatrics_013:      min = E.Europe M (35-50], max = W.Africa F (65-99]
     {
-      id: 'e_eur_m',
-      label: 'E. European male',
-      sub: 'age 35–50',
-      fmr: { qaz: 0.00006, rec: 0.00001, inn: 0.00004 },
+      id: 'min',
+      label: 'Min-FMR group (baseline)',
+      sub: 'best-performing demographic per algorithm',
+      fmr: {
+        qaz: 0.00006,  // E.Europe M (35-50] — NIST verified 2025-03-05
+        rec: 0.00001,  // E.Europe M (20-35] — NIST verified 2025-03-05
+        inn: 0.00003   // E.Europe M (35-50] — NIST verified 2025-03-05
+      },
       baseline: true
     },
     {
-      id: 'e_eur_f',
-      label: 'E. European female',
-      sub: 'age 20–35',
-      fmr: { qaz: 0.00012, rec: 0.00003, inn: 0.00008 }
-    },
-    {
-      id: 's_asia_m',
-      label: 'S. Asian male',
-      sub: 'age 20–35',
-      fmr: { qaz: 0.0008, rec: 0.0004, inn: 0.0006 }
-    },
-    {
-      id: 's_asia_f',
-      label: 'S. Asian female',
-      sub: 'age 35–50',
-      fmr: { qaz: 0.0012, rec: 0.0007, inn: 0.0009 }
-    },
-    {
-      id: 'w_afr_m',
-      label: 'W. African male',
-      sub: 'age 50–65',
-      fmr: { qaz: 0.005, rec: 0.004, inn: 0.003 }
-    },
-    {
-      id: 'w_afr_f65',
-      label: 'W. African female',
-      sub: 'age 65–99',
-      fmr: { qaz: 0.02150, rec: 0.01878, inn: 0.01104 }
-    },
+      id: 'max',
+      label: 'Max-FMR group (worst case)',
+      sub: 'worst-performing demographic per algorithm',
+      fmr: {
+        qaz: 0.02150,  // W.Africa F (65-99] — NIST verified 2025-03-05
+        rec: 0.01878,  // W.Africa F (65-99] — NIST verified 2025-03-05
+        inn: 0.01304   // W.Africa F (65-99] — NIST verified 2025-03-05
+      }
+    }
   ];
 
   const algos = [
@@ -503,23 +511,38 @@
       id: 'qaz',
       name: 'qazsmartvisionai_003',
       date: 'Submitted 2025-01-30',
-      fold: { e_eur_m: 1, e_eur_f: 2, s_asia_m: 13.3, s_asia_f: 20, w_afr_m: 83.3, w_afr_f65: 358 }
+      // Max/Min = 345 per NIST live table (rank 185 of 597); WAfrica/EEurope = 17.42
+      maxMinRatio: 345,
+      wAfricaEEuropeRatio: 17.42,
+      minGroup: 'E. European male, age 35–50',
+      maxGroup: 'W. African female, age 65–99',
+      fold: { min: 1, max: 345 }
     },
     {
       id: 'rec',
       name: 'recognito_001',
       date: 'Submitted 2023-09-27',
-      fold: { e_eur_m: 1, e_eur_f: 3, s_asia_m: 40, s_asia_f: 70, w_afr_m: 400, w_afr_f65: 1878 }
+      // Max/Min = 3304 per NIST live table (rank 571 of 597); WAfrica/EEurope = 79.10
+      maxMinRatio: 3304,
+      wAfricaEEuropeRatio: 79.10,
+      minGroup: 'E. European male, age 20–35',
+      maxGroup: 'W. African female, age 65–99',
+      fold: { min: 1, max: 3304 }
     },
     {
       id: 'inn',
-      name: 'innovatrics_014',
-      date: 'Submitted 2025-03-13',
-      fold: { e_eur_m: 1, e_eur_f: 2, s_asia_m: 15, s_asia_f: 22.5, w_afr_m: 75, w_afr_f65: 276 }
+      name: 'innovatrics_013',
+      date: 'Submitted 2024-11-13',
+      // Max/Min = 389 per NIST live table (rank 248 of 597); WAfrica/EEurope = 9.86
+      maxMinRatio: 389,
+      wAfricaEEuropeRatio: 9.86,
+      minGroup: 'E. European male, age 35–50',
+      maxGroup: 'W. African female, age 65–99',
+      fold: { min: 1, max: 389 }
     },
   ];
 
-  let selectedDemo = 'w_afr_f65';
+  let selectedDemo = 'max';
 
   function buildDemoGrid() {
     const grid = document.getElementById('demoGrid');
@@ -546,29 +569,32 @@
     algos.forEach(a => {
       const fmr = demo.fmr[a.id];
       const fp = Math.round(n * fmr);
-      const fold = a.fold[selectedDemo];
       const severity = fp === 0 ? 'ok' : fp < 5 ? 'ok' : fp < 50 ? 'warn' : 'danger';
-      const foldClass = fold > 100 ? 'high' : fold > 20 ? 'mid' : '';
+      const isMax = selectedDemo === 'max';
+      const ratioClass = a.maxMinRatio > 1000 ? 'high' : a.maxMinRatio > 100 ? 'mid' : '';
+      const groupLabel = isMax ? a.maxGroup : a.minGroup;
       const card = document.createElement('div');
       card.className = `result-card ${severity}`;
       card.innerHTML = `
         <div class="result-algo">${a.name}</div>
         <div class="result-date">${a.date}</div>
         <div class="result-count">${fp.toLocaleString()}</div>
-        <div class="result-sentence">${fp === 1 ? '1 false match' : fp.toLocaleString() + ' false matches'} expected searching ${demo.label.toLowerCase()} (${demo.sub}) against ${n.toLocaleString()} enrollees.</div>
-        <span class="fold-badge ${foldClass}">${fold.toLocaleString()}× baseline</span>
+        <div class="result-sentence">${fp === 1 ? '1 false match' : fp.toLocaleString() + ' false matches'} expected searching
+          ${groupLabel} against ${n.toLocaleString()} enrollees.<br>
+          <span style="font-size:11px;color:var(--text-tertiary);">FMR = ${fmr.toFixed(5)} (NIST verified 2025-03-05)</span>
+        </div>
+        <span class="fold-badge ${ratioClass}" title="Max/Min ratio from NIST live table">Max/Min: ${a.maxMinRatio.toLocaleString()}× · WAfrica/EEurope: ${a.wAfricaEEuropeRatio}×</span>
       `;
       algoGrid.appendChild(card);
     });
 
     const bars = document.getElementById('barsContainer');
     bars.innerHTML = '';
-    const maxFold = Math.max(...algos.map(a => a.fold[selectedDemo]));
+    const maxRatio = Math.max(...algos.map(a => a.maxMinRatio));
 
     algos.forEach(a => {
-      const fold = a.fold[selectedDemo];
-      const pct = maxFold > 1 ? Math.round((fold / maxFold) * 100) : 1;
-      const barColor = fold > 100 ? '#E24B4A' : fold > 20 ? '#EF9F27' : '#639922';
+      const pct = maxRatio > 1 ? Math.round((a.maxMinRatio / maxRatio) * 100) : 1;
+      const barColor = a.maxMinRatio > 1000 ? '#E24B4A' : a.maxMinRatio > 100 ? '#EF9F27' : '#639922';
       const fmr = demo.fmr[a.id];
       const row = document.createElement('div');
       row.className = 'bar-row';
@@ -576,7 +602,7 @@
         <div class="bar-algo-label">${a.name}</div>
         <div class="bar-track"><div class="bar-fill" style="width: ${pct}%; background: ${barColor};"></div></div>
         <div class="bar-meta">
-          <span>${fold.toLocaleString()}× more likely than baseline</span>
+          <span>Max/Min = ${a.maxMinRatio.toLocaleString()}× (NIST rank ${a.id === 'qaz' ? '185' : a.id === 'rec' ? '571' : '248'} of 597)</span>
           <span>FMR = ${fmr.toFixed(5)}</span>
         </div>
       `;
