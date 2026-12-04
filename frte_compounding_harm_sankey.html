@@ -181,15 +181,15 @@
 
       <!-- FLOW 2 → 3 -->
       <path d="M420 76 C462 76 462 76 500 76" fill="none" stroke="#854F0B" stroke-width="2" marker-end="url(#arr)" opacity="0.45"/>
-      <text x="460" y="68" text-anchor="middle" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">become</text>
-      <text x="460" y="90" text-anchor="middle" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">training data</text>
+      <text x="460" y="68" text-anchor="middle" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">mirror</text>
+      <text x="460" y="90" text-anchor="middle" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">eval benchmarks</text>
 
       <!-- NODE 3: Biased training data -->
       <g class="node-btn" onclick="showCite(2)" aria-label="Biased training data node">
         <rect x="500" y="42" width="160" height="68" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
-        <text x="580" y="62" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#633806;font-family:-apple-system,sans-serif;">Biased</text>
-        <text x="580" y="78" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#633806;font-family:-apple-system,sans-serif;">training data</text>
-        <text x="580" y="96" text-anchor="middle" style="font-size:11px;fill:#854F0B;font-family:-apple-system,sans-serif;">79–86% lighter-skinned</text>
+        <text x="580" y="62" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#633806;font-family:-apple-system,sans-serif;">Skewed evaluation</text>
+        <text x="580" y="78" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#633806;font-family:-apple-system,sans-serif;">benchmarks</text>
+        <text x="580" y="96" text-anchor="middle" style="font-size:11px;fill:#854F0B;font-family:-apple-system,sans-serif;">79–86% lighter-skinned benchmarks</text>
       </g>
 
       <!-- FLOW 3 → 4 (down right side) -->
@@ -202,7 +202,7 @@
         <rect x="500" y="240" width="160" height="68" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
         <text x="580" y="262" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#791F1F;font-family:-apple-system,sans-serif;">Elevated FMR</text>
         <text x="580" y="278" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#791F1F;font-family:-apple-system,sans-serif;">for Black/Brown faces</text>
-        <text x="580" y="296" text-anchor="middle" style="font-size:11px;fill:#A32D2D;font-family:-apple-system,sans-serif;">up to 1,878× disparity</text>
+        <text x="580" y="296" text-anchor="middle" style="font-size:11px;fill:#A32D2D;font-family:-apple-system,sans-serif;">documented FMR disparity</text>
       </g>
 
       <!-- FLOW 4 → 5 -->
@@ -293,6 +293,8 @@
       <a href="https://pages.nist.gov/frvt/html/frvt11.html" target="_blank" rel="noopener">pages.nist.gov/frvt/html/frvt11.html</a>.
       Grother, P. (2022). <em>NISTIR 8429: FRTE Part 8: Summarizing Demographic Differentials</em>.
       <a href="https://doi.org/10.6028/NIST.IR.8429" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.IR.8429</a>.
+      U.S. Government Accountability Office. (2019, June 4). <em>Face Recognition Technology: DOJ and FBI Have Taken Some Actions in Response to GAO Recommendations to Ensure Privacy and Accuracy, But Additional Work Remains</em> (GAO-19-579T).
+      <a href="https://www.gao.gov/products/gao-19-579t" target="_blank" rel="noopener">https://www.gao.gov/products/gao-19-579t</a>.
     </p>
     <p style="margin-top:0.5rem;">
       <strong>Methodological note:</strong>
@@ -300,7 +302,7 @@
       This diagram illustrates a structural argument grounded in documented co-occurrence and mechanism,
       not an experimentally established direct causal chain. Node statistics: 5× stop disparity (Hinton &amp; Cook, 2021);
       56% incarceration share (Hinton &amp; Cook, 2021); 79–86% lighter-skinned training datasets (Buolamwini &amp; Gebru, 2018);
-      1,878× FMR disparity (NIST, 2026); 641M+ photo database (Garvie et al., 2016);
+      FMR disparity (NIST, 2026; magnitude under review — 1,878× figure from NISTIR 8429 pending re-verification); 641M+ photo database (U.S. Government Accountability Office, GAO-19-579T, 2019);
       4× cannabis arrest disparity (Hinton &amp; Cook, 2021).
     </p>
   </footer>
@@ -322,16 +324,16 @@
       source: 'Garvie, C., Bedoya, A., & Frankle, J. (2016). The Perpetual Line-Up. Georgetown Law Center on Privacy & Technology. / Hinton & Cook (2021).'
     },
     {
-      title: 'Biased training data',
+      title: 'Biased evaluation benchmarks',
       stat: '79–86%',
-      body: 'Benchmark datasets used to train commercial facial recognition systems were 79.6% to 86.2% composed of lighter-skinned subjects. Systems trained on these datasets learn to distinguish lighter-skinned faces more accurately than darker-skinned ones — producing the demographic disparity NIST documents in its FRTE evaluations.',
+      body: 'Buolamwini & Gebru (2018) used two publicly available evaluation benchmarks — IJB-A and Adience — to test commercial gender classification systems. Those benchmarks were 79.6% and 86.2% lighter-skinned respectively. The finding was that systems performed less accurately on darker-skinned subjects when evaluated against these benchmarks. IJB-A and Adience are evaluation datasets, not training sets; the study did not establish that commercial vendors trained on them.',
       source: 'Buolamwini, J., & Gebru, T. (2018). Gender Shades: Intersectional accuracy disparities in commercial gender classification. Proceedings of Machine Learning Research, 81, 1–15.'
     },
     {
       title: 'Elevated FMR for Black and Brown faces',
-      stat: '1,878×',
-      body: 'NIST FRTE testing documents false match rate disparities of up to 1,878-fold between Eastern European males aged 35–50 and West African females aged 65–99 — across algorithms submitted by independent developers with different architectures and training pipelines. This pattern has persisted across 95%+ of evaluated algorithms from 2017 through 2025.',
-      source: 'National Institute of Standards and Technology. (2026). FRTE 1:1 Verification Demographic Differentials [table updated 2025-12-11]. / Grother, P. (2022). NISTIR 8429.'
+      stat: 'documented',
+      body: 'NIST FRTE testing documents false match rate disparities between Eastern European males aged 35–50 and West African females aged 65–99 across algorithms submitted by independent developers with different architectures and training pipelines. This pattern has persisted across 95%+ of evaluated algorithms from 2017 through 2025. Note: a previously cited figure of 1,878× originated in NISTIR 8429 (Grother, 2022) and is currently being re-verified against per-algorithm NIST source tables before reinstatement.',
+      source: 'National Institute of Standards and Technology. (2026). FRTE 1:1 Verification Demographic Differentials [table updated 2025-03-05]. https://pages.nist.gov/frvt/html/frvt_demographics.html. / Grother, P. (2022). NISTIR 8429. https://doi.org/10.6028/NIST.IR.8429'
     },
     {
       title: 'False investigative leads and wrongful arrests',
@@ -349,7 +351,7 @@
       title: 'DMV and civil photo databases',
       stat: '641M+',
       body: 'The FBI alone has access to over 641 million facial recognition images through partnerships with state Department of Motor Vehicle databases from at least 21 states. Most of these photographs were collected for civil purposes — driver\'s licenses, passports — but are searched when investigating crimes. People who were never arrested, never charged, and never convicted enter the searchable pool.',
-      source: 'Garvie, C., Bedoya, A., & Frankle, J. (2016). The Perpetual Line-Up. Georgetown Law Center on Privacy & Technology.'
+      source: 'U.S. Government Accountability Office. (2019, June 4). Face Recognition Technology: DOJ and FBI Have Taken Some Actions in Response to GAO Recommendations to Ensure Privacy and Accuracy, But Additional Work Remains (GAO-19-579T). https://www.gao.gov/products/gao-19-579t'
     },
     {
       title: 'Cannabis arrest disparity',
