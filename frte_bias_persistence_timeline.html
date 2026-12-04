@@ -236,7 +236,7 @@
       margin-right: 6px;
     }
 
-    .pct-bar-fill { height: 100%; border-radius: 3px; background: #E24B4A; }
+    .pct-bar-fill { display: block; height: 100%; border-radius: 3px; background: #E24B4A; }
 
     .explainer {
       border: 0.5px solid var(--border);
@@ -276,9 +276,8 @@
     <div class="eyebrow">NIST FRTE 1:1 Verification · 2017–2026 · 1,501 algorithms · NIST-reported submission counts</div>
     <h1>Algorithm submission timeline & bias persistence</h1>
     <p class="subtitle">
-      Annual submission counts to NIST's Face Recognition Technology Evaluation (FRTE), with estimated percentage
-      of algorithms where West African females aged 65–99 are the worst-performing demographic group.
-      Dashed vertical lines mark key publications. The pattern does not change.
+      Annual submission counts to NIST's Face Recognition Technology Evaluation (FRTE), with the share of algorithms in NIST's demographic table for which West African females aged 65–99 have the highest false match rate.
+      Dashed vertical lines mark key publications. 
     </p>
   </header>
 
@@ -289,48 +288,43 @@
     Y-axis jitter) and dot color (whether the worst demographic was W. African female 65+) were computed
     from <code>rand()</code> calls against typed-in annual percentages. No per-algorithm NIST record was used.
     That chart has been removed. The bar chart below uses only the annual submission counts
-    from NIST FRTE participation statistics and the per-year worst-demographic percentage estimates
-    noted in the table's source column. Per-algorithm scatter visualization will be restored
-    when per-algorithm Max-FMR demographic data is re-extracted from NIST source tables.
+    from NIST FRTE participation statistics and per-year counts from the NIST demographic table. Per-algorithm scatter visualization will be restored
+    if a dot-level view is rebuilt from NIST rows. A later version showed estimated yearly percentages (70–85%) and a 2026 count of 5; both were wrong and have been replaced.
   </div>
 
   <div class="stat-grid">
     <div class="stat-card">
       <div class="stat-label">Total algorithms evaluated</div>
       <div class="stat-val">1,501</div>
-      <div class="stat-sub">FNMR Table 92, NIST FRTE (2026)</div>
+      <div class="stat-sub">Participation statistics, 2026-11-06</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Algorithms in live demographics table</div>
-      <div class="stat-val">597</div>
-      <div class="stat-sub">NIST FRTE live table, 2025-03-05</div>
+      <div class="stat-label">Algorithms in FMR demographic table</div>
+      <div class="stat-val">669</div>
+      <div class="stat-sub">FMR table, updated 2026-11-06</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Worst demographic: unchanged</div>
-      <div class="stat-val">&gt;95%</div>
-      <div class="stat-sub">W. African female 65–99 (est.)</div>
+      <div class="stat-label">Highest FMR: W. African F 65–99</div>
+      <div class="stat-val">96.1%</div>
+      <div class="stat-sub">643 of 669 algorithms</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Years since Gender Shades</div>
-      <div class="stat-val">7</div>
-      <div class="stat-sub">pattern persists through 2025</div>
+      <div class="stat-val">8</div>
+      <div class="stat-sub">2018 to 2026</div>
     </div>
   </div>
 
   <div class="explainer">
-    <strong>What this shows:</strong> Annual algorithm submission counts to NIST FRTE from 2017 through 2026,
-    with the estimated percentage of submissions where West African females aged 65–99 are the worst-performing
-    demographic (red fill in each bar). Three dashed lines mark Gender Shades (Buolamwini &amp; Gebru, 2018),
+    <strong>What this shows:</strong> Annual algorithm submission counts to NIST FRTE from 2017 through 2026. The red fill is the share of that year's algorithms in NIST's demographic table for which West African females aged 65–99 have the highest false match rate (86–99% across 2018–2026). The table covers a subset of submissions and has none from 2017. Three dashed lines mark Gender Shades (Buolamwini &amp; Gebru, 2018),
     NISTIR 8280 (Grother et al., 2019), and NISTIR 8429 (Grother, 2022) — publications that publicly
-    documented the disparity. Submission volumes grow across all years; the demographic pattern does not change.
-    Per-algorithm dot-level visualization, once re-extracted from NIST source tables with verified per-algorithm
-    Max-FMR demographic data, will replace this aggregate chart.
+    documented the disparity. 
   </div>
 
   <div class="section-label">Annual submissions — NIST FRTE 1:1 Verification</div>
   <div class="bar-chart-wrap">
     <svg id="annualBars" viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg"
-         role="img" aria-label="Bar chart of NIST FRTE annual algorithm submissions 2017–2026 with estimated percentage where W. African female 65–99 is worst demographic">
+         role="img" aria-label="Bar chart of NIST FRTE annual algorithm submissions 2017–2026 with the share where W. African female 65–99 has the highest false match rate">
     </svg>
   </div>
 
@@ -342,7 +336,7 @@
           <th>Year</th>
           <th>Algorithms</th>
           <th>Developers</th>
-          <th>Est. % with W. African female 65+ worst</th>
+          <th>W. African female 65+ highest FMR</th>
           <th>Key event</th>
         </tr>
       </thead>
@@ -353,9 +347,7 @@
   <footer>
     <p>
       <strong>Data sources:</strong>
-      National Institute of Standards and Technology. (2025). <em>FRTE 1:1 Verification — Demographic Differentials</em>
-      [live table, last updated 2025-03-05].
-      <a href="https://pages.nist.gov/frvt/html/frvt_demographics.html" target="_blank" rel="noopener">pages.nist.gov/frvt/html/frvt_demographics.html</a>.
+      National Institute of Standards and Technology. (2026). <em>FRTE 1:1 Verification — Demographic Differentials</em> [online table, updated 2026-11-06].
       National Institute of Standards and Technology. (2026). <em>FRTE 1:1 Verification participation statistics</em>.
       <a href="https://pages.nist.gov/frvt/html/frvt11.html" target="_blank" rel="noopener">pages.nist.gov/frvt/html/frvt11.html</a>.
       Grother, P. (2022). <em>NISTIR 8429: FRTE Part 8: Summarizing Demographic Differentials</em>.
@@ -367,11 +359,8 @@
     </p>
     <p style="margin-top:0.5rem;">
       <strong>Methodology note:</strong>
-      Annual algorithm submission counts come from NIST FRTE participation statistics. Total algorithm count (1,501)
-      is from FNMR Table 92 of the NIST FRTE 2026 report. The live demographics table (2025-03-05) covers 597 algorithms.
-      Per-year worst-demographic percentages are estimates interpolated from NISTIR 8429 findings and NIST 2026 report
-      stating that the W. African female 65–99 pattern persists in &gt;95% of 2024–2025 submissions; they are
-      labeled "Est." in the table. No per-algorithm simulation or random-number generation is used in this file.
+      Annual algorithm submission counts come from NIST FRTE participation statistics. The total of 1,501 is from the same statistics (updated 2026-11-06). 
+      Per-year shares are the author's counts from the NIST false match demographic table at pages.nist.gov/frvt/html/frvt11.html (updated 2026-11-06, retrieved 2026-12-03; 669 algorithms). No per-algorithm simulation or random-number generation is used in this file.
       This file uses no external CDN dependencies.
     </p>
   </footer>
@@ -382,19 +371,19 @@
   // ─────────────────────────────────────────────────────────────────────────────
   // No external CDN dependencies. No random-number generation.
   // All data: annual submission counts from NIST FRTE participation statistics.
-  // pctWorst values: estimates from NISTIR 8429 and NIST 2026 report findings.
+  // worst / n: counted from the NIST FMR demographic table (updated 2026-11-06), by submission year.
   // ─────────────────────────────────────────────────────────────────────────────
   const YEAR_DATA = [
-    { year: 2017, algos: 57,  devs: 30,  pctWorst: 0.70, event: 'FRTE evaluation begins' },
-    { year: 2018, algos: 100, devs: 50,  pctWorst: 0.72, event: 'Gender Shades (Feb 2018)' },
-    { year: 2019, algos: 165, devs: 108, pctWorst: 0.75, event: 'NISTIR 8280 (Dec 2019)' },
-    { year: 2020, algos: 137, devs: 103, pctWorst: 0.76, event: '' },
-    { year: 2021, algos: 224, devs: 155, pctWorst: 0.78, event: '' },
-    { year: 2022, algos: 197, devs: 136, pctWorst: 0.80, event: 'NISTIR 8429 (Jul 2022)' },
-    { year: 2023, algos: 192, devs: 134, pctWorst: 0.82, event: '' },
-    { year: 2024, algos: 168, devs: 126, pctWorst: 0.84, event: '' },
-    { year: 2025, algos: 123, devs: 94,  pctWorst: 0.85, event: 'Pattern unchanged (2025)' },
-    { year: 2026, algos: 5,   devs: 5,   pctWorst: 0.85, event: 'Ongoing' },
+    { year: 2017, algos: 57,  devs: 30,  worst: 0, n: 0, event: 'FRTE evaluation begins' },
+    { year: 2018, algos: 100, devs: 50, worst: 18, n: 21, event: 'Gender Shades (Feb 2018)' },
+    { year: 2019, algos: 165, devs: 108, worst: 72, n: 80, event: 'NISTIR 8280 (Dec 2019)' },
+    { year: 2020, algos: 137, devs: 103, worst: 43, n: 45, event: '' },
+    { year: 2021, algos: 224, devs: 155, worst: 135, n: 139, event: '' },
+    { year: 2022, algos: 197, devs: 136, worst: 107, n: 108, event: 'NISTIR 8429 (Jul 2022)' },
+    { year: 2023, algos: 192, devs: 134, worst: 121, n: 124, event: '' },
+    { year: 2024, algos: 168, devs: 126, worst: 71, n: 72, event: '' },
+    { year: 2025, algos: 123, devs: 94, worst: 40, n: 43, event: '' },
+    { year: 2026, algos: 138, devs: 111, worst: 36, n: 37, event: 'Ongoing' },
   ];
 
   // ── SVG bar chart (inline, no library) ──────────────────────────────────────
@@ -468,7 +457,7 @@
     YEAR_DATA.forEach(function(d, i) {
       var xBar = marginLeft + i * (barW + barGap) + barGap / 2;
       var totalH = (d.algos / maxAlgos) * chartH;
-      var worstH = totalH * d.pctWorst;
+      var worstH = totalH * (d.n ? d.worst / d.n : 0);
       var otherH = totalH - worstH;
       var yBottom = marginTop + chartH;
 
@@ -504,8 +493,8 @@
 
     // Legend
     var legendItems = [
-      { color: 'rgba(226,75,74,0.70)', label: 'Est. W. African female 65–99 worst (% of year total)' },
-      { color: 'rgba(55,138,221,0.40)', label: 'Other worst demographic (est.)' }
+      { color: 'rgba(226,75,74,0.70)', label: 'Share with W. African female 65–99 highest FMR' },
+      { color: 'rgba(55,138,221,0.40)', label: 'Remainder of submissions' }
     ];
     var lx = marginLeft;
     legendItems.forEach(function(item, i) {
@@ -521,7 +510,7 @@
   // ── Year table ───────────────────────────────────────────────────────────────
   var tbody = document.getElementById('yearTbody');
   YEAR_DATA.forEach(function(d) {
-    var pct = Math.round(d.pctWorst * 100);
+    var pct = d.n ? Math.round(100 * d.worst / d.n) : 0;
     var tr = document.createElement('tr');
     tr.innerHTML =
       '<td><strong>' + d.year + '</strong></td>' +
@@ -529,7 +518,7 @@
       '<td class="muted">' + d.devs + '</td>' +
       '<td>' +
         '<span class="pct-bar-track"><span class="pct-bar-fill" style="width:' + pct + '%"></span></span>' +
-        ' ~' + pct + '% (Est.)' +
+        (d.n ? ' ' + pct + '% (' + d.worst + ' of ' + d.n + ')' : ' no entries') +
       '</td>' +
       '<td class="muted" style="font-size:11px;">' + (d.event || '—') + '</td>';
     tbody.appendChild(tr);
