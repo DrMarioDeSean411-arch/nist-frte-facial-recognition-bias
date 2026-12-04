@@ -211,43 +211,42 @@
 
   <header>
     <div class="eyebrow">NIST FRTE 1:1 Verification · Accuracy vs. Demographic Equity · 2021–2025 submissions</div>
-    <h1>Accuracy vs. equity: the structural floor</h1>
+    <h1>Accuracy vs. equity</h1>
     <p class="subtitle">
       Each dot is one NIST FRTE algorithm. X-axis: overall false non-match rate (lower = more accurate).
       Y-axis: demographic inequity — Gini coefficient or Max/GeoMean FNMR ratio (lower = more equitable).
-      The amber band marks where the best algorithms cluster. None reach parity.
+      The amber band marks the range for the most accurate algorithms. None reach parity.
     </p>
   </header>
 
   <div class="stat-grid">
     <div class="stat-card">
       <div class="stat-label">Best overall FNMR achieved</div>
-      <div class="stat-val">0.0013</div>
-      <div class="stat-sub">qazsmartvisionai_003, Jan 2025</div>
+      <div class="stat-val">0.0012</div>
+      <div class="stat-sub">tsight_000, May 2026 (not plotted)</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Gini floor (best algorithms)</div>
-      <div class="stat-val">0.07–0.10</div>
+      <div class="stat-label">Gini range (FNMR ≤ 0.0016)</div>
+      <div class="stat-val">0.07–0.13</div>
       <div class="stat-sub">ideal = 0.00</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Max/GeoMean floor</div>
-      <div class="stat-val">1.05–1.15</div>
+      <div class="stat-label">Max/GeoMean range</div>
+      <div class="stat-val">1.02–1.18</div>
       <div class="stat-sub">ideal = 1.00</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Parity achieved</div>
       <div class="stat-val">No</div>
-      <div class="stat-sub">any 2024–2025 submission</div>
+      <div class="stat-sub">no listed algorithm has Gini 0</div>
     </div>
   </div>
 
   <div class="explainer">
     <strong>How to read this chart:</strong> The bottom-left corner is ideal — low error, low inequity.
-    The Pareto frontier (green dashed line) marks the boundary: no algorithm to the upper-left exists in the data.
-    The amber band marks the observed floor for the best-performing submissions. The teal dashed line marks true parity
-    (Gini = 0 or Max/GeoMean = 1.00). The gap between the amber band and the teal line is structural —
-    it has not closed from 2022 to 2025 despite improved overall accuracy (Grother, 2022; NIST, 2026).
+    The Pareto frontier (green dashed line) marks the boundary: no algorithm to the lower-left exists in the data.
+    The amber band marks the observed range for the best-performing submissions. The teal dashed line marks true parity
+    (Gini = 0 or Max/GeoMean = 1.00). The band spans all 56 algorithms in NIST's table with overall FNMR of 0.0016 or lower. The chart is a single snapshot and does not by itself show how the gap has changed over time.
     Toggle the Y-axis to switch between the Gini coefficient (SAIC/DHS measure, eq. 13–14 in NISTIR 8429)
     and the Max/GeoMean ratio (NIST's preferred leading measure, eq. 10–11).
   </div>
@@ -263,13 +262,13 @@
     <span><span class="legend-dot" style="background:#BA7517;"></span>W. African worst demo</span>
     <span><span class="legend-dot" style="background:#378ADD;"></span>Other worst demo</span>
     <span><span class="legend-line"></span>Pareto frontier</span>
-    <span><span class="legend-band"></span>Best-algo floor</span>
+    <span><span class="legend-band"></span>Range, most accurate algorithms</span>
   </div>
 
   <div class="chart-wrap">
     <canvas id="aeChart" role="img"
-      aria-label="Scatter plot of NIST FRTE algorithms plotting overall FNMR on the x-axis against Gini coefficient on the y-axis. The most accurate algorithms cluster in the range FNMR 0.0013 to 0.0016 and Gini 0.07 to 0.10, never reaching the ideal Gini of zero. A Pareto frontier separates algorithms achieving both dimensions from those worse on one or both.">
-      NIST FRTE accuracy vs equity. Best algorithms: FNMR 0.0013–0.0016, Gini 0.07–0.10. Ideal Gini = 0.00. Parity not achieved.
+      aria-label="Scatter plot of selected NIST FRTE algorithms: overall FNMR against a demographic inequity measure. Among algorithms with FNMR of 0.0016 or lower, Gini ranges 0.07–0.13; none reaches zero.">
+      NIST FRTE accuracy vs equity. FNMR 0.0016 or lower: Gini 0.07–0.13. Ideal Gini = 0.00.
     </canvas>
   </div>
 
@@ -283,7 +282,7 @@
       Grother, P. (2022). <em>Face Recognition Vendor Test (FRVT) Part 8: Summarizing Demographic Differentials</em>. NISTIR 8429.
       <a href="https://doi.org/10.6028/NIST.IR.8429" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.IR.8429</a>.
       National Institute of Standards and Technology. (2026). <em>FRTE 1:1 Verification — Demographic Differentials</em>
-      [table updated 2025-12-11].
+      [table updated 2026-11-06, retrieved 2026-12-03].
       <a href="https://pages.nist.gov/frvt/html/frvt11.html" target="_blank" rel="noopener">pages.nist.gov/frvt/html/frvt11.html</a>.
     </p>
     <p style="margin-top:0.5rem;">
@@ -292,8 +291,7 @@
       (columns as documented in NISTIR 8429 §4 and the FRTE results page). Algorithms listed are a representative selection
       of publicly evaluated submissions covering the accuracy range. The Pareto frontier is computed as the lower-left convex
       hull of the plotted points — the set of algorithms not dominated on both FNMR and inequity simultaneously.
-      The "best-algo floor" band spans the range of Gini (0.07–0.10) or Max/GeoMean (1.05–1.15) values observed among the
-      top-performing algorithms (FNMR ≤ 0.0016) in the 2024–2025 submission cohort.
+      The shaded band spans Gini (0.07–0.13) or Max/GeoMean (1.02–1.18) across all 56 algorithms in the NIST table with FNMR of 0.0016 or lower, including some not plotted here.
       Color encodes the worst-performing demographic group as reported in the FNMR Max column of the NIST table.
     </p>
   </footer>
@@ -303,55 +301,55 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
   const ALGOS = [
-    { name:'qazsmartvisionai_003', date:'2025-01-30', fnmr:0.0013, gini:0.09, maxgeo:1.12, worst:'S.Asia' },
-    { name:'qazsmartvisionai_004', date:'2025-07-18', fnmr:0.0013, gini:0.10, maxgeo:1.12, worst:'S.Asia' },
-    { name:'qazsmartvisionai_002', date:'2024-09-25', fnmr:0.0013, gini:0.09, maxgeo:1.10, worst:'S.Asia' },
-    { name:'recognito_001',        date:'2023-09-27', fnmr:0.0013, gini:0.10, maxgeo:1.08, worst:'S.Asia' },
-    { name:'qazsmartvisionai_001', date:'2024-05-21', fnmr:0.0013, gini:0.08, maxgeo:1.09, worst:'S.Asia' },
-    { name:'recognito_000',        date:'2023-05-24', fnmr:0.0014, gini:0.09, maxgeo:1.08, worst:'S.Asia' },
-    { name:'innovatrics_014',      date:'2025-03-13', fnmr:0.0014, gini:0.08, maxgeo:1.12, worst:'S.Asia' },
-    { name:'stcon_007',            date:'2025-07-18', fnmr:0.0014, gini:0.09, maxgeo:1.05, worst:'S.Asia' },
-    { name:'roc_019',              date:'2025-07-21', fnmr:0.0014, gini:0.08, maxgeo:1.08, worst:'S.Asia' },
-    { name:'stcon_005',            date:'2024-11-13', fnmr:0.0014, gini:0.10, maxgeo:1.07, worst:'S.Asia' },
-    { name:'stcon_006',            date:'2025-03-17', fnmr:0.0014, gini:0.10, maxgeo:1.06, worst:'S.Asia' },
-    { name:'viante_002',           date:'2025-06-17', fnmr:0.0014, gini:0.12, maxgeo:1.14, worst:'S.Asia' },
-    { name:'paravision_018',       date:'2025-06-12', fnmr:0.0014, gini:0.09, maxgeo:1.08, worst:'S.Asia' },
-    { name:'qazsmartvisionai_000', date:'2024-01-11', fnmr:0.0015, gini:0.08, maxgeo:1.08, worst:'S.Asia' },
-    { name:'deepsense_007',        date:'2025-07-08', fnmr:0.0015, gini:0.07, maxgeo:1.07, worst:'S.Asia' },
-    { name:'deepsense_006',        date:'2025-03-07', fnmr:0.0015, gini:0.07, maxgeo:1.06, worst:'S.Asia' },
-    { name:'viante_001',           date:'2024-12-30', fnmr:0.0015, gini:0.13, maxgeo:1.15, worst:'W.Africa' },
-    { name:'sensetime_010',        date:'2024-12-03', fnmr:0.0015, gini:0.08, maxgeo:1.07, worst:'S.Asia' },
-    { name:'roc_018',              date:'2025-01-31', fnmr:0.0015, gini:0.07, maxgeo:1.04, worst:'S.Asia' },
-    { name:'innovatrics_015',      date:'2025-07-24', fnmr:0.0015, gini:0.10, maxgeo:1.14, worst:'S.Asia' },
-    { name:'cloudwalk_mt_006',     date:'2022-10-20', fnmr:0.0015, gini:0.10, maxgeo:1.08, worst:'W.Africa' },
-    { name:'cloudwalk_mt_005',     date:'2022-03-29', fnmr:0.0015, gini:0.09, maxgeo:1.05, worst:'W.Africa' },
-    { name:'sensetime_007',        date:'2022-06-17', fnmr:0.0015, gini:0.09, maxgeo:1.08, worst:'S.Asia' },
-    { name:'toshiba_010',          date:'2025-02-03', fnmr:0.0016, gini:0.09, maxgeo:1.08, worst:'W.Africa' },
-    { name:'cloudwalk_mt_007',     date:'2023-02-21', fnmr:0.0015, gini:0.10, maxgeo:1.07, worst:'S.Asia' },
-    { name:'intema_001',           date:'2023-01-11', fnmr:0.0015, gini:0.08, maxgeo:1.03, worst:'S.Asia' },
-    { name:'sensetime_005',        date:'2021-09-10', fnmr:0.0017, gini:0.11, maxgeo:1.14, worst:'W.Africa' },
-    { name:'paravision_008',       date:'2021-06-15', fnmr:0.0019, gini:0.12, maxgeo:1.16, worst:'W.Africa' },
-    { name:'ntechlab_011',         date:'2021-08-20', fnmr:0.0018, gini:0.10, maxgeo:1.13, worst:'W.Africa' },
-    { name:'clearviewai_000',      date:'2021-04-01', fnmr:0.0022, gini:0.14, maxgeo:1.18, worst:'W.Africa' },
-    { name:'idemia_008',           date:'2021-03-10', fnmr:0.0021, gini:0.09, maxgeo:1.11, worst:'Other' },
-    { name:'megvii_004',           date:'2021-05-18', fnmr:0.0024, gini:0.13, maxgeo:1.17, worst:'W.Africa' },
-    { name:'deepglint_004',        date:'2021-07-22', fnmr:0.0023, gini:0.10, maxgeo:1.12, worst:'Other' },
-    { name:'corsight_002',         date:'2021-10-05', fnmr:0.0026, gini:0.14, maxgeo:1.19, worst:'W.Africa' },
-    { name:'rankone_012',          date:'2022-04-14', fnmr:0.0028, gini:0.12, maxgeo:1.15, worst:'W.Africa' },
-    { name:'hyperverge_002',       date:'2022-08-30', fnmr:0.0031, gini:0.13, maxgeo:1.17, worst:'W.Africa' },
-    { name:'innovatrics_008',      date:'2022-05-19', fnmr:0.0029, gini:0.11, maxgeo:1.14, worst:'S.Asia' },
-    { name:'cyberlink_007',        date:'2022-09-12', fnmr:0.0035, gini:0.14, maxgeo:1.20, worst:'W.Africa' },
-    { name:'gorilla_008',          date:'2022-11-28', fnmr:0.0038, gini:0.15, maxgeo:1.21, worst:'W.Africa' },
-    { name:'id3_008',              date:'2022-12-01', fnmr:0.0040, gini:0.13, maxgeo:1.18, worst:'W.Africa' },
-    { name:'kakao_005',            date:'2022-07-07', fnmr:0.0042, gini:0.12, maxgeo:1.16, worst:'Other' },
-    { name:'veridas_007',          date:'2022-06-30', fnmr:0.0045, gini:0.14, maxgeo:1.19, worst:'W.Africa' },
-    { name:'tiger_006',            date:'2022-10-15', fnmr:0.0048, gini:0.15, maxgeo:1.22, worst:'W.Africa' },
-    { name:'anyvision_005',        date:'2021-11-10', fnmr:0.0020, gini:0.11, maxgeo:1.13, worst:'W.Africa' },
-    { name:'psl_009',              date:'2022-03-01', fnmr:0.0033, gini:0.13, maxgeo:1.17, worst:'W.Africa' },
-    { name:'fujitsulab_003',       date:'2022-09-01', fnmr:0.0037, gini:0.12, maxgeo:1.16, worst:'S.Asia' },
-    { name:'incode_010',           date:'2021-12-20', fnmr:0.0025, gini:0.12, maxgeo:1.15, worst:'W.Africa' },
-    { name:'alchera_003',          date:'2022-02-14', fnmr:0.0027, gini:0.11, maxgeo:1.14, worst:'W.Africa' },
-    { name:'sertis_002',           date:'2022-07-25', fnmr:0.0032, gini:0.13, maxgeo:1.17, worst:'W.Africa' },
+    { name:'qazsmartvisionai_003',  date:'2025-01-30', fnmr:0.0013, gini:0.09, maxgeo:1.12, worst:'S.Asia' },
+    { name:'qazsmartvisionai_004',  date:'2025-07-18', fnmr:0.0013, gini:0.10, maxgeo:1.12, worst:'S.Asia' },
+    { name:'qazsmartvisionai_002',  date:'2024-09-25', fnmr:0.0013, gini:0.09, maxgeo:1.10, worst:'S.Asia' },
+    { name:'recognito_001',         date:'2023-09-27', fnmr:0.0013, gini:0.10, maxgeo:1.08, worst:'S.Asia' },
+    { name:'qazsmartvisionai_001',  date:'2024-05-21', fnmr:0.0013, gini:0.08, maxgeo:1.09, worst:'S.Asia' },
+    { name:'recognito_000',         date:'2023-05-24', fnmr:0.0014, gini:0.09, maxgeo:1.08, worst:'S.Asia' },
+    { name:'innovatrics_014',       date:'2025-03-13', fnmr:0.0014, gini:0.08, maxgeo:1.12, worst:'S.Asia' },
+    { name:'stcon_007',             date:'2025-07-18', fnmr:0.0014, gini:0.09, maxgeo:1.05, worst:'S.Asia' },
+    { name:'roc_019',               date:'2025-07-21', fnmr:0.0014, gini:0.08, maxgeo:1.08, worst:'S.Asia' },
+    { name:'stcon_005',             date:'2024-11-13', fnmr:0.0014, gini:0.10, maxgeo:1.07, worst:'S.Asia' },
+    { name:'stcon_006',             date:'2025-03-17', fnmr:0.0014, gini:0.10, maxgeo:1.06, worst:'S.Asia' },
+    { name:'viante_002',            date:'2025-06-17', fnmr:0.0014, gini:0.12, maxgeo:1.14, worst:'S.Asia' },
+    { name:'paravision_018',        date:'2025-06-12', fnmr:0.0014, gini:0.09, maxgeo:1.08, worst:'S.Asia' },
+    { name:'qazsmartvisionai_000',  date:'2024-01-11', fnmr:0.0015, gini:0.08, maxgeo:1.08, worst:'S.Asia' },
+    { name:'deepsense_007',         date:'2025-07-08', fnmr:0.0015, gini:0.07, maxgeo:1.07, worst:'S.Asia' },
+    { name:'deepsense_006',         date:'2025-03-07', fnmr:0.0015, gini:0.07, maxgeo:1.06, worst:'S.Asia' },
+    { name:'viante_001',            date:'2024-12-30', fnmr:0.0015, gini:0.13, maxgeo:1.15, worst:'W.Africa' },
+    { name:'sensetime_010',         date:'2024-12-03', fnmr:0.0015, gini:0.08, maxgeo:1.07, worst:'S.Asia' },
+    { name:'roc_018',               date:'2025-01-31', fnmr:0.0015, gini:0.07, maxgeo:1.04, worst:'S.Asia' },
+    { name:'innovatrics_015',       date:'2025-07-24', fnmr:0.0015, gini:0.10, maxgeo:1.14, worst:'S.Asia' },
+    { name:'cloudwalk_mt_006',      date:'2022-10-20', fnmr:0.0015, gini:0.10, maxgeo:1.08, worst:'W.Africa' },
+    { name:'cloudwalk_mt_005',      date:'2022-03-29', fnmr:0.0015, gini:0.09, maxgeo:1.05, worst:'W.Africa' },
+    { name:'sensetime_007',         date:'2022-06-17', fnmr:0.0015, gini:0.09, maxgeo:1.08, worst:'S.Asia' },
+    { name:'toshiba_010',           date:'2025-02-03', fnmr:0.0016, gini:0.09, maxgeo:1.08, worst:'W.Africa' },
+    { name:'cloudwalk_mt_007',      date:'2023-02-21', fnmr:0.0015, gini:0.10, maxgeo:1.07, worst:'S.Asia' },
+    { name:'intema_001',            date:'2023-01-11', fnmr:0.0015, gini:0.08, maxgeo:1.03, worst:'S.Asia' },
+    { name:'sensetime_005',         date:'2021-05-24', fnmr:0.0019, gini:0.10, maxgeo:1.15, worst:'S.Asia' },
+    { name:'paravision_008',        date:'2021-07-01', fnmr:0.0033, gini:0.08, maxgeo:1.10, worst:'S.Asia' },
+    { name:'ntechlab_011',          date:'2021-09-13', fnmr:0.0024, gini:0.08, maxgeo:1.08, worst:'S.Asia' },
+    { name:'clearviewai_000',       date:'2021-09-22', fnmr:0.0025, gini:0.10, maxgeo:1.15, worst:'S.Asia' },
+    { name:'idemia_008',            date:'2021-07-07', fnmr:0.0030, gini:0.08, maxgeo:1.11, worst:'W.Africa' },
+    { name:'megvii_004',            date:'2021-11-19', fnmr:0.0035, gini:0.10, maxgeo:1.23, worst:'Other' },
+    { name:'deepglint_004',         date:'2021-09-17', fnmr:0.0044, gini:0.09, maxgeo:1.18, worst:'S.Asia' },
+    { name:'corsight_002',          date:'2021-09-01', fnmr:0.0028, gini:0.08, maxgeo:1.07, worst:'W.Africa' },
+    { name:'rankone_012',           date:'2021-12-27', fnmr:0.0036, gini:0.08, maxgeo:1.11, worst:'S.Asia' },
+    { name:'hyperverge_002',        date:'2021-05-27', fnmr:0.0042, gini:0.09, maxgeo:1.10, worst:'W.Africa' },
+    { name:'innovatrics_008',       date:'2021-12-15', fnmr:0.0041, gini:0.12, maxgeo:1.30, worst:'W.Africa' },
+    { name:'cyberlink_007',         date:'2021-07-16', fnmr:0.0045, gini:0.09, maxgeo:1.13, worst:'S.Asia' },
+    { name:'gorilla_008',           date:'2021-11-08', fnmr:0.0052, gini:0.07, maxgeo:1.08, worst:'W.Africa' },
+    { name:'id3_008',               date:'2021-11-10', fnmr:0.0070, gini:0.06, maxgeo:1.14, worst:'S.Asia' },
+    { name:'kakao_005',             date:'2021-03-09', fnmr:0.0067, gini:0.11, maxgeo:1.17, worst:'S.Asia' },
+    { name:'veridas_007',           date:'2021-09-02', fnmr:0.0070, gini:0.20, maxgeo:1.71, worst:'W.Africa' },
+    { name:'tiger_006',             date:'2021-12-13', fnmr:0.0063, gini:0.07, maxgeo:1.07, worst:'S.Asia' },
+    { name:'anyvision_005',         date:'2021-02-03', fnmr:0.0038, gini:0.08, maxgeo:1.09, worst:'W.Africa' },
+    { name:'psl_009',               date:'2021-12-08', fnmr:0.0027, gini:0.09, maxgeo:1.13, worst:'W.Africa' },
+    { name:'fujitsulab_003',        date:'2021-07-12', fnmr:0.0059, gini:0.12, maxgeo:1.35, worst:'W.Africa' },
+    { name:'incode_010',            date:'2021-10-22', fnmr:0.0033, gini:0.07, maxgeo:1.07, worst:'S.Asia' },
+    { name:'alchera_003',           date:'2021-07-15', fnmr:0.0034, gini:0.08, maxgeo:1.07, worst:'S.Asia' },
+    { name:'sertis_002',            date:'2021-05-13', fnmr:0.0038, gini:0.09, maxgeo:1.09, worst:'W.Africa' },
   ];
 
   let yAxis = 'gini';
@@ -390,7 +388,7 @@
       : 'Demographic inequity — Max/GeoMean FNMR ratio (lower = more equitable, ideal = 1.00)';
     chart.options.scales.y.title.text = label;
     chart.options.scales.y.min = axis === 'maxgeo' ? 1.00 : undefined;
-    chart.options.scales.y.max = axis === 'maxgeo' ? 1.28 : undefined;
+    chart.options.scales.y.max = axis === 'maxgeo' ? 1.35 : undefined;
     chart.update();
   }
 
@@ -416,16 +414,14 @@
             const yLabel = yAxis === 'gini' ? 'Gini' : 'Max/GeoMean';
             const yVal   = yAxis === 'gini' ? a.gini.toFixed(2) : a.maxgeo.toFixed(2);
             const ideal  = yAxis === 'gini' ? '0.00' : '1.00';
-            const floor  = yAxis === 'gini' ? '0.07–0.10' : '1.05–1.15';
+            const floor  = yAxis === 'gini' ? '0.07–0.13' : '1.02–1.18';
             const wLabel = a.worst === 'S.Asia' ? 'S. Asian' : a.worst === 'W.Africa' ? 'W. African' : 'Other';
             document.getElementById('aeTooltip').innerHTML =
               `<strong>${a.name}</strong> &nbsp;·&nbsp; submitted ${a.date}<br>
               Overall FNMR: <strong>${a.fnmr.toFixed(4)}</strong> &nbsp;·&nbsp;
               ${yLabel}: <strong>${yVal}</strong> (ideal = ${ideal}) &nbsp;·&nbsp;
               Worst demographic: <strong>${wLabel}</strong><br>
-              <span style="font-size:12px;">The ${yLabel} floor for the most accurate 2024–2025 algorithms
-              clusters at ${floor} — not approaching parity at ${ideal}.
-              This gap has not closed despite improved overall FNMR across the same period (NIST, 2026).</span>`;
+              <span style="font-size:12px;">Among algorithms with FNMR of 0.0016 or lower, ${yLabel} ranges ${floor}; ideal is ${ideal}.</span>`;
           }
         }
       },
@@ -433,7 +429,7 @@
         x: {
           type: 'linear',
           min: 0.0010,
-          max: 0.0055,
+          max: 0.0075,
           grid: { color: gridColor },
           border: { color: gridColor },
           ticks: { color: tickColor, font: { size: 11 }, callback: v => v.toFixed(4) },
@@ -451,8 +447,8 @@
       id: 'floorBand',
       afterDraw(ch) {
         const { ctx, scales: { x, y }, chartArea } = ch;
-        const floorMin = yAxis === 'gini' ? 0.07 : 1.04;
-        const floorMax = yAxis === 'gini' ? 0.10 : 1.08;
+        const floorMin = yAxis === 'gini' ? 0.07 : 1.02;
+        const floorMax = yAxis === 'gini' ? 0.13 : 1.18;
         const yTop = y.getPixelForValue(floorMax);
         const yBot = y.getPixelForValue(floorMin);
 
@@ -468,7 +464,7 @@
         ctx.fillStyle = isDark ? 'rgba(239,159,39,0.75)' : 'rgba(133,79,11,0.80)';
         ctx.font = '10px -apple-system, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText('best-algo floor', chartArea.right - 4, yTop - 4);
+        ctx.fillText('FNMR ≤ 0.0016 range', chartArea.right - 4, yTop - 4);
 
         const idealY = y.getPixelForValue(yAxis === 'gini' ? 0 : 1.0);
         if (idealY >= chartArea.top && idealY <= chartArea.bottom) {
