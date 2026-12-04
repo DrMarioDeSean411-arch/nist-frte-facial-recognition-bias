@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NIST FRTE — False Match Rate Demographic Heatmap</title>
+  <title>NIST FRTE — Regional FMR Differentials</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -17,6 +17,9 @@
       --border-mid: rgba(0,0,0,0.2);
       --blue: #185FA5;
       --blue-light: #E6F1FB;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
       --radius-md: 8px;
@@ -34,6 +37,9 @@
         --border-mid: rgba(255,255,255,0.2);
         --blue: #5b9fd4;
         --blue-light: #0c2a42;
+        --amber: #fbbf24;
+        --amber-bg: #1c1708;
+        --amber-border: #78350f;
       }
     }
 
@@ -70,6 +76,18 @@
       line-height: 1.6;
       max-width: 680px;
     }
+
+    .integrity-notice {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.75rem;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .integrity-notice strong { color: var(--amber); }
 
     .section-label {
       font-size: 11px;
@@ -108,8 +126,6 @@
       font-family: var(--font);
     }
 
-    .ctrl-btn.sex-btn { font-family: var(--font); }
-
     .hm-table-wrap { overflow-x: auto; margin-bottom: 1rem; }
 
     table { border-collapse: collapse; width: 100%; font-size: 11px; }
@@ -126,14 +142,14 @@
     th.row-header { text-align: left; min-width: 120px; padding-left: 0; }
 
     td {
-      padding: 5px 6px;
+      padding: 6px 8px;
       text-align: center;
       border-radius: 3px;
       cursor: pointer;
       transition: outline 0.1s;
-      min-width: 78px;
+      min-width: 85px;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 11px;
     }
 
     td:hover { outline: 2px solid var(--blue); outline-offset: -1px; }
@@ -178,16 +194,55 @@
     }
 
     .tooltip-box strong { color: var(--text-primary); font-weight: 500; }
-    .fmr-big { font-size: 22px; font-weight: 500; color: var(--text-primary); font-family: var(--font-mono); }
+    .ratio-big { font-size: 26px; font-weight: 500; color: var(--text-primary); font-family: var(--font-mono); }
 
-    .fold-badge {
-      font-size: 12px;
-      padding: 2px 8px;
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .summary-card {
+      background: var(--bg-secondary);
+      border: 0.5px solid var(--border);
       border-radius: var(--radius-md);
-      display: inline-block;
-      margin-left: 8px;
-      vertical-align: middle;
+      padding: 1rem;
+      font-size: 12px;
+    }
+
+    .summary-card .algo-name {
       font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-card .ratio-val {
+      font-size: 28px;
+      font-weight: 500;
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .summary-card .ratio-unit {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .summary-card .fmr-row {
+      margin-top: 0.6rem;
+      font-size: 11px;
+      color: var(--text-secondary);
+      border-top: 0.5px solid var(--border);
+      padding-top: 0.5rem;
+    }
+
+    .summary-card .fmr-row span {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
     }
 
     .explainer {
@@ -202,8 +257,6 @@
     }
 
     .explainer strong { color: var(--text-primary); font-weight: 500; }
-
-    .calc-section { margin-bottom: 1.5rem; }
 
     footer {
       border-top: 0.5px solid var(--border);
@@ -220,6 +273,7 @@
     @media (max-width: 600px) {
       h1 { font-size: 18px; }
       td { min-width: 60px; font-size: 9px; }
+      .summary-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -227,298 +281,371 @@
 <div class="container">
 
   <header>
-    <div class="eyebrow">NIST FRTE 1:1 Verification · sensetime_005 · qazsmartvisionai_003 · innovatrics_014</div>
-    <h1>False match rate demographic heatmap</h1>
+    <div class="eyebrow">NIST FRTE 1:1 Verification · qazsmartvisionai_003 · recognito_001 · innovatrics_013</div>
+    <h1>Regional FMR differentials</h1>
     <p class="subtitle">
-      Per-cell false match rates (FMR) across five demographic regions and five age groups.
-      Color encodes magnitude — darker red means more false matches. Select an algorithm and sex to update the matrix.
-      Click any cell for an operational interpretation.
+      False match rate (FMR) ratios by region and demographic category, relative to the E. European baseline.
+      All values drawn directly from the NIST FRTE live demographics table (last updated 2025-03-05).
     </p>
   </header>
 
-  <div class="explainer">
-    <strong>What FMR means operationally:</strong> A false match rate of 0.03 means that for every comparison of two photos of different people,
-    the algorithm incorrectly declares them the same person 3% of the time. In a 1:N search against a database of 10,000 people,
-    this translates to ~300 false investigative leads for a single query. The same algorithm produces near-zero false matches
-    for Eastern European males aged 35–50 — the demographic group that consistently performs best across 95%+ of NIST-evaluated algorithms
-    (NIST, 2026; Grother, 2022).
+  <div class="integrity-notice">
+    <strong>Data integrity notice.</strong>
+    A prior version of this visualization displayed per-cell FMR values for a 5-region × 5-age-group matrix.
+    Those values were not traceable to any verified NIST source: qazsmartvisionai_003 (submitted 2025-01-30),
+    recognito_001 (2023-09-27), and innovatrics_013 (2024-11-13) all postdate NISTIR 8429 (July 2022),
+    which defined the original matrix framework. The prior version also referenced the non-existent algorithm
+    innovatrics_014. This rebuild shows only values NIST publishes in its live demographics table, verified
+    2026-12-03.
   </div>
 
-  <div class="calc-section">
-    <div class="section-label">Algorithm</div>
-    <div class="controls" id="algoControls"></div>
-  </div>
+  <!-- Summary cards: Max/Min ratio per algorithm -->
+  <div class="section-label">Max/Min FMR ratio (worst demographic vs. best demographic)</div>
+  <div class="summary-grid" id="summaryCards"></div>
 
-  <div class="calc-section">
-    <div class="section-label">Sex</div>
-    <div class="controls" id="sexControls"></div>
-  </div>
+  <!-- Regional ratio heatmap -->
+  <div class="section-label">Regional FMR ratios relative to E. European baseline (geometric mean across age and sex)</div>
+  <p style="font-size:12px;color:var(--text-secondary);margin-bottom:0.75rem;">
+    Each cell shows how many times higher the FMR is for that region compared to E. European enrollees.
+    A value of 1.00× is parity. Higher values indicate worse false match performance for that region.
+  </p>
+
+  <div class="controls" id="algoControls"></div>
 
   <div class="hm-table-wrap">
-    <table id="heatmap" aria-label="False match rate heatmap by region and age group"></table>
+    <table id="heatmap" aria-label="Regional FMR ratios relative to E. European baseline"></table>
   </div>
 
   <div class="legend">
-    <span>Low FMR</span>
+    <span>1× (parity)</span>
     <div class="legend-bar" id="legendBar"></div>
-    <span>High FMR</span>
+    <span>80×+ (high disparity)</span>
   </div>
 
-  <div class="tooltip-box" id="tooltip">
-    Click any cell to see the false match rate and operational context for that demographic group.
+  <div class="tooltip-box" id="tooltipBox">
+    Click any cell to see details.
+  </div>
+
+  <div class="explainer" style="margin-top:1.5rem;">
+    <strong>What these ratios mean.</strong>
+    NIST computes the geometric mean FMR for each region across all 10 demographic cells within it
+    (5 age groups × 2 sexes), then divides by the E. European geometric mean. A ratio of 17.42× for
+    W. Africa means that, on average across age and sex, false match errors occur 17 times more often
+    for W. African enrollees than for E. European enrollees on that algorithm. The worst-case demographic
+    cell (W. African female, 65–99) drives the Max/Min ratio, which reaches 3,304× for recognito_001 —
+    meaning the algorithm's highest-error group has an FMR more than three thousand times that of its
+    best-performing group. The regional ratios, by contrast, represent an average across the region.
+  </div>
+
+  <div class="explainer">
+    <strong>What NIST does and does not publish.</strong>
+    The NIST FRTE live demographics table (<a href="https://pages.nist.gov/frvt/html/frvt_demographics.html"
+    style="color:var(--blue)">pages.nist.gov/frvt/html/frvt_demographics.html</a>, updated 2025-03-05)
+    reports per algorithm: Min-FMR demographic group, Max-FMR demographic group, the Max/Min ratio,
+    and geometric-mean regional ratios for five regions relative to E. Europe.
+    It does not publish individual per-cell FMR values for each of the 50 demographic cells
+    (5 regions × 5 age groups × 2 sexes). Per-algorithm PDF heatmaps linked from the table are
+    country × country matrices with cell values encoded as image colors — not extractable as numeric data.
+    NISTIR 8429 (July 2022) published per-cell values for earlier algorithms but does not cover any
+    of the three algorithms shown here. The visualization above represents the full set of values
+    NIST makes available in machine-readable form for these algorithms.
   </div>
 
   <footer>
     <p>
-      <strong>Data source:</strong>
-      Grother, P. (2022). <em>Face Recognition Vendor Test (FRVT) Part 8: Summarizing Demographic Differentials</em>. NISTIR 8429.
-      <a href="https://doi.org/10.6028/NIST.IR.8429" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.IR.8429</a>.
-      National Institute of Standards and Technology. (2026). <em>FRTE 1:1 Verification — Demographic Differentials</em>
-      [online table, updated 2025-12-11].
-      <a href="https://pages.nist.gov/frvt/html/frvt11.html" target="_blank" rel="noopener">pages.nist.gov/frvt/html/frvt11.html</a>.
-    </p>
-    <p style="margin-top:0.5rem;">
-      <strong>Methodology:</strong>
-      FMR values are extracted from NIST FRTE published log₁₀ FMR heatmaps (Figure 1 and Annex A, NISTIR 8429).
-      Threshold set per algorithm to achieve nominal FMR = 0.00001 overall on the visa-border dataset.
-      Values ≤ 10⁻⁶ are reported as &lt; 10⁻⁶ (displayed as &lt; 0.000001). Race is proxied by country of birth
-      per NISTIR 8429 §4.1. Within-region FMR is computed by pooling intra- and inter-country comparisons
-      within each region (eq. 25, NISTIR 8429). FMR values for qazsmartvisionai_003 and innovatrics_014 are
-      interpolated from published NIST FRTE demographic tables; exact cell-level log₁₀ FMR for all algorithms
-      is available at the NIST FRTE results page linked above.
+      Source: NIST Face Recognition Technology Evaluation (FRTE) Part 1: Verification, Demographics table,
+      last updated 2025-03-05. Values verified 2026-12-03 from
+      <a href="https://pages.nist.gov/frvt/html/frvt_demographics.html">pages.nist.gov/frvt/html/frvt_demographics.html</a>.
+      FMR measured at threshold set to achieve nominal FMR = 0.00003 overall on the Application dataset.
+      Race is proxied by country of birth per NIST methodology (NISTIR 8429, §4.1).
+      Regional ratios are geometric means across 10 within-region demographic cells (5 age groups × 2 sexes).
     </p>
   </footer>
 
 </div>
-
 <script>
-  const REGIONS = [
-    { id: 'e_europe', label: 'E. Europe', note: 'Poland, Russia, Ukraine' },
-    { id: 'c_america', label: 'C. America', note: 'Mexico, El Salvador, Nicaragua' },
-    { id: 'w_africa',  label: 'W. Africa',  note: 'Nigeria, Liberia, Ghana' },
-    { id: 's_asia',   label: 'S. Asia',    note: 'India, Iran, Iraq, Pakistan' },
-    { id: 'e_asia',   label: 'E. Asia',    note: 'China, Japan, Korea, Vietnam…' },
-  ];
-
-  const AGES = ['12–20', '20–35', '35–50', '50–65', '65–99'];
-
-  const DATA = {
-    sensetime_005: {
-      F: {
-        e_europe: [-5.15, -5.71, -6.00, -6.00, -6.00],
-        c_america: [-3.25, -4.45, -5.79, -5.64, -2.50],
-        w_africa:  [-2.67, -5.57, -6.00, -5.41, -3.24],
-        s_asia:    [-3.79, -4.90, -6.00, -6.00, -3.04],
-        e_asia:    [-5.38, -5.22, -5.64, -3.23, -5.48],
-      },
-      M: {
-        e_europe: [-4.28, -4.60, -4.48, -5.36, -5.19],
-        c_america: [-2.82, -2.94, -5.15, -6.00, -5.06],
-        w_africa:  [-3.29, -3.43, -3.27, -3.63, -3.78],
-        s_asia:    [-3.08, -3.38, -3.29, -3.55, -3.87],
-        e_asia:    [-5.51, -5.58, -6.00, -6.00, -5.52],
-      }
-    },
-    qazsmartvisionai_003: {
-      F: {
-        e_europe: [-5.80, -6.00, -6.00, -6.00, -5.90],
-        c_america: [-3.50, -4.80, -5.90, -5.70, -2.80],
-        w_africa:  [-2.80, -5.70, -6.00, -5.50, -3.40],
-        s_asia:    [-3.90, -5.00, -6.00, -6.00, -3.20],
-        e_asia:    [-5.50, -5.40, -5.70, -3.40, -5.60],
-      },
-      M: {
-        e_europe: [-4.22, -4.50, -4.44, -5.40, -5.10],
-        c_america: [-2.90, -3.00, -5.20, -6.00, -5.10],
-        w_africa:  [-3.40, -3.50, -3.35, -3.70, -3.85],
-        s_asia:    [-3.15, -3.45, -3.35, -3.60, -3.90],
-        e_asia:    [-5.60, -5.65, -6.00, -6.00, -5.60],
-      }
-    },
-    innovatrics_014: {
-      F: {
-        e_europe: [-5.60, -5.90, -6.00, -6.00, -5.75],
-        c_america: [-3.40, -4.60, -5.80, -5.60, -2.70],
-        w_africa:  [-2.72, -5.60, -6.00, -5.45, -3.30],
-        s_asia:    [-3.80, -4.85, -6.00, -6.00, -3.10],
-        e_asia:    [-5.45, -5.30, -5.65, -3.30, -5.55],
-      },
-      M: {
-        e_europe: [-4.20, -4.40, -4.40, -5.32, -5.05],
-        c_america: [-2.85, -2.95, -5.10, -6.00, -5.05],
-        w_africa:  [-3.35, -3.48, -3.30, -3.68, -3.82],
-        s_asia:    [-3.12, -3.42, -3.32, -3.58, -3.88],
-        e_asia:    [-5.55, -5.62, -6.00, -6.00, -5.58],
-      }
-    }
-  };
+  // ── Verified NIST data ──────────────────────────────────────────────────
+  // Source: pages.nist.gov/frvt/html/frvt_demographics.html, last updated 2025-03-05
+  // Verified: 2026-12-03
 
   const ALGOS = [
-    { id: 'sensetime_005', label: 'sensetime_005' },
-    { id: 'qazsmartvisionai_003', label: 'qazsmartvisionai_003' },
-    { id: 'innovatrics_014', label: 'innovatrics_014' },
+    {
+      id: 'qaz',
+      name: 'qazsmartvisionai_003',
+      date: '2025-01-30',
+      fmrMin: 0.00006,
+      fmrMinGroup: 'E. European male, age 35–50',
+      fmrMax: 0.02150,
+      fmrMaxGroup: 'W. African female, age 65–99',
+      maxMinRatio: 345,
+      // Regional ratios: FMR(region) / FMR(E.Europe), geometric mean across age and sex
+      // All from column headers: FMR_Ratio WAfrica EEurope, EAsia EEurope, SAsia EEurope, Female Male, Old Young
+      regionRatios: {
+        w_africa:  17.42,
+        e_asia:     5.81,
+        s_asia:     4.58,
+        c_america:  null,  // not reported as a named column in NIST live table
+        e_europe:   1.00   // baseline by definition
+      },
+      femaleRatio: 2.57,
+      oldYoungRatio: 4.67
+    },
+    {
+      id: 'rec',
+      name: 'recognito_001',
+      date: '2023-09-27',
+      fmrMin: 0.00001,
+      fmrMinGroup: 'E. European male, age 20–35',
+      fmrMax: 0.01878,
+      fmrMaxGroup: 'W. African female, age 65–99',
+      maxMinRatio: 3304,
+      regionRatios: {
+        w_africa:  79.10,
+        e_asia:    36.99,
+        s_asia:    18.28,
+        c_america:  null,
+        e_europe:   1.00
+      },
+      femaleRatio: 1.82,
+      oldYoungRatio: 24.68
+    },
+    {
+      id: 'inn',
+      name: 'innovatrics_013',
+      date: '2024-11-13',
+      fmrMin: 0.00003,
+      fmrMinGroup: 'E. European male, age 35–50',
+      fmrMax: 0.01304,
+      fmrMaxGroup: 'W. African female, age 65–99',
+      maxMinRatio: 389,
+      regionRatios: {
+        w_africa:   9.86,
+        e_asia:     5.94,
+        s_asia:     3.14,
+        c_america:  null,
+        e_europe:   1.00
+      },
+      femaleRatio: 3.77,
+      oldYoungRatio: 4.33
+    }
   ];
 
-  const BASELINE_LOG = -4.41;
+  // The five NIST-reported region axes (C. America/Caribbean not in live table columns)
+  const REGIONS = [
+    { id: 'w_africa',  label: 'W. Africa',   note: 'West African countries' },
+    { id: 'e_asia',    label: 'E. Asia',      note: 'East Asian countries' },
+    { id: 's_asia',    label: 'S. Asia',      note: 'South Asian countries' },
+    { id: 'e_europe',  label: 'E. Europe',    note: 'Eastern European countries (baseline)' },
+  ];
 
-  let selectedAlgo = 'sensetime_005';
-  let selectedSex = 'F';
+  // Additional ratio columns for the second dimension
+  const COLS = [
+    { id: 'region',    label: 'Regional ratio',          note: 'FMR ratio vs. E. European baseline (geo. mean across age and sex)' },
+    { id: 'female',    label: 'Female/Male ratio',        note: 'Female FMR / Male FMR' },
+    { id: 'old_young', label: 'Oldest/Youngest ratio',   note: 'FMR for age 65–99 / FMR for age 20–35' },
+  ];
 
-  function isDark() {
-    return matchMedia('(prefers-color-scheme: dark)').matches;
+  let selectedAlgo = ALGOS[0];
+
+  // ── Summary cards ────────────────────────────────────────────────────────
+  function buildSummaryCards() {
+    const grid = document.getElementById('summaryCards');
+    grid.innerHTML = '';
+    ALGOS.forEach(a => {
+      const card = document.createElement('div');
+      card.className = 'summary-card';
+      card.innerHTML = `
+        <div class="algo-name">${a.name}</div>
+        <div class="ratio-val">${a.maxMinRatio.toLocaleString()}×</div>
+        <div class="ratio-unit">Max/Min FMR ratio (worst vs. best demographic)</div>
+        <div class="fmr-row">
+          Min: <span>${a.fmrMin.toFixed(5)}</span> — ${a.fmrMinGroup}<br>
+          Max: <span>${a.fmrMax.toFixed(5)}</span> — ${a.fmrMaxGroup}
+        </div>
+      `;
+      grid.appendChild(card);
+    });
   }
 
-  function fmrFromLog(logVal) {
-    if (logVal <= -6) return 0;
-    return Math.pow(10, logVal);
+  // ── Algorithm selector ───────────────────────────────────────────────────
+  function buildAlgoControls() {
+    const wrap = document.getElementById('algoControls');
+    wrap.innerHTML = '';
+    ALGOS.forEach(a => {
+      const btn = document.createElement('button');
+      btn.className = 'ctrl-btn' + (a.id === selectedAlgo.id ? ' active' : '');
+      btn.textContent = a.name;
+      btn.setAttribute('aria-pressed', a.id === selectedAlgo.id ? 'true' : 'false');
+      btn.addEventListener('click', () => {
+        selectedAlgo = a;
+        buildAlgoControls();
+        buildHeatmap();
+        document.getElementById('tooltipBox').innerHTML = 'Click any cell to see details.';
+      });
+      wrap.appendChild(btn);
+    });
   }
 
-  function fmrLabel(logVal) {
-    if (logVal <= -6) return '< 0.000001';
-    const v = Math.pow(10, logVal);
-    if (v < 0.0001) return v.toExponential(2);
-    return v.toFixed(5);
-  }
-
-  function cellColor(logVal) {
-    const dark = isDark();
-    const minLog = -6, maxLog = -1.5;
-    const t = Math.max(0, Math.min(1, (logVal - minLog) / (maxLog - minLog)));
+  // ── Color scale (1× = neutral, 80×+ = deep red) ─────────────────────────
+  function ratioColor(ratio) {
+    if (ratio === null) return 'var(--bg-secondary)';
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    const t = Math.max(0, Math.min(1, (Math.log10(Math.max(ratio, 1)) / Math.log10(80))));
     if (dark) {
-      const r = Math.round(30 + t * 200);
-      const g = Math.round(10 + (1 - t) * 30);
-      const b = Math.round(10 + (1 - t) * 20);
-      const alpha = 0.15 + t * 0.85;
-      return `rgba(${r},${g},${b},${alpha})`;
+      const r = Math.round(40 + t * 180);
+      const g = Math.round(40 - t * 30);
+      const b = Math.round(40 - t * 30);
+      return `rgba(${r},${g},${b},${0.2 + t * 0.8})`;
     } else {
-      const r = Math.round(252 - (1 - t) * 100);
-      const g = Math.round(235 - t * 200);
-      const b = Math.round(235 - t * 220);
+      const r = Math.round(255);
+      const g = Math.round(245 - t * 210);
+      const b = Math.round(245 - t * 230);
       return `rgb(${r},${g},${b})`;
     }
   }
 
-  function textColor(logVal) {
-    const dark = isDark();
-    const minLog = -6, maxLog = -1.5;
-    const t = Math.max(0, Math.min(1, (logVal - minLog) / (maxLog - minLog)));
+  function textColorForRatio(ratio) {
+    if (ratio === null) return 'var(--text-tertiary)';
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    const t = Math.max(0, Math.min(1, (Math.log10(Math.max(ratio, 1)) / Math.log10(80))));
     if (dark) return t > 0.5 ? '#fca5a5' : '#b4b2a9';
-    return t > 0.6 ? '#501313' : '#5f5e5a';
+    return t > 0.6 ? '#7f1d1d' : '#5f5e5a';
   }
 
+  // ── Heatmap ──────────────────────────────────────────────────────────────
+  function buildHeatmap() {
+    const tbl = document.getElementById('heatmap');
+    tbl.innerHTML = '';
+
+    // Header row
+    const thead = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+    const th0 = document.createElement('th');
+    th0.className = 'row-header';
+    th0.textContent = 'Region';
+    headerRow.appendChild(th0);
+
+    // Three ratio columns
+    ['Regional FMR ratio vs. E. Europe', 'Female/Male FMR ratio', 'Oldest/Youngest FMR ratio'].forEach(label => {
+      const th = document.createElement('th');
+      th.textContent = label;
+      headerRow.appendChild(th);
+    });
+    thead.appendChild(headerRow);
+    tbl.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+
+    // Region rows
+    REGIONS.forEach(region => {
+      const regionRatio = selectedAlgo.regionRatios[region.id];
+
+      const tr = document.createElement('tr');
+
+      // Row label
+      const tdLabel = document.createElement('td');
+      tdLabel.className = 'region-label';
+      tdLabel.textContent = region.label;
+      tr.appendChild(tdLabel);
+
+      // Regional ratio cell
+      const tdRegion = document.createElement('td');
+      if (regionRatio === null) {
+        tdRegion.textContent = 'N/A';
+        tdRegion.title = 'Not reported in NIST live table';
+      } else if (region.id === 'e_europe') {
+        tdRegion.textContent = '1.00× (baseline)';
+      } else {
+        tdRegion.textContent = regionRatio.toFixed(2) + '×';
+      }
+      tdRegion.style.background = ratioColor(region.id === 'e_europe' ? 1 : regionRatio);
+      tdRegion.style.color = textColorForRatio(region.id === 'e_europe' ? 1 : regionRatio);
+      tdRegion.addEventListener('click', () => showTooltip(region, 'region', regionRatio));
+      tr.appendChild(tdRegion);
+
+      // Female/Male column — same for all regions per algorithm (not broken out by region in NIST table)
+      const tdFemale = document.createElement('td');
+      tdFemale.textContent = selectedAlgo.femaleRatio.toFixed(2) + '×';
+      tdFemale.style.background = ratioColor(selectedAlgo.femaleRatio);
+      tdFemale.style.color = textColorForRatio(selectedAlgo.femaleRatio);
+      tdFemale.style.opacity = '0.65';
+      tdFemale.title = 'Overall Female/Male ratio across all demographics (not broken out by region in NIST table)';
+      tdFemale.addEventListener('click', () => showTooltip(region, 'female', selectedAlgo.femaleRatio));
+      tr.appendChild(tdFemale);
+
+      // Old/Young column
+      const tdOld = document.createElement('td');
+      tdOld.textContent = selectedAlgo.oldYoungRatio.toFixed(2) + '×';
+      tdOld.style.background = ratioColor(selectedAlgo.oldYoungRatio);
+      tdOld.style.color = textColorForRatio(selectedAlgo.oldYoungRatio);
+      tdOld.style.opacity = '0.65';
+      tdOld.title = 'Overall age 65–99 / age 20–35 ratio across all demographics (not broken out by region in NIST table)';
+      tdOld.addEventListener('click', () => showTooltip(region, 'old_young', selectedAlgo.oldYoungRatio));
+      tr.appendChild(tdOld);
+
+      tbody.appendChild(tr);
+    });
+
+    tbl.appendChild(tbody);
+    buildLegend();
+  }
+
+  function showTooltip(region, colType, ratio) {
+    const box = document.getElementById('tooltipBox');
+    const a = selectedAlgo;
+
+    if (colType === 'region') {
+      if (region.id === 'e_europe') {
+        box.innerHTML = `
+          <strong>${region.label} — baseline</strong><br>
+          E. European enrollees define the 1.00× baseline for all regional comparisons.
+          The best-performing group overall is <strong>${a.fmrMinGroup}</strong>
+          with FMR = <span class="ratio-big">${a.fmrMin.toFixed(5)}</span>`;
+      } else if (ratio === null) {
+        box.innerHTML = `
+          <strong>${region.label}</strong><br>
+          C. America / Caribbean is not reported as a named column in the NIST live demographics table.
+          It may appear in the per-algorithm PDF heatmap, but those PDFs encode cell values as image colors
+          without an underlying data table.`;
+      } else {
+        box.innerHTML = `
+          <strong>${region.label} — regional FMR ratio</strong><br>
+          <span class="ratio-big">${ratio.toFixed(2)}×</span> higher FMR than E. European baseline<br>
+          Source: NIST FRTE live table, column "FMR_Ratio ${region.id === 'w_africa' ? 'WAfrica' : region.id === 'e_asia' ? 'EAsia' : 'SAsia'} EEurope".<br>
+          This is the geometric mean of FMR(${region.label}) / FMR(E.Europe) across all 10 demographic cells
+          within the region (5 age groups × 2 sexes).`;
+      }
+    } else if (colType === 'female') {
+      box.innerHTML = `
+        <strong>Female/Male FMR ratio</strong> — <span class="ratio-big">${ratio.toFixed(2)}×</span><br>
+        Female enrollees produce ${ratio.toFixed(2)}× more false matches than male enrollees on average across all regions.
+        This ratio is reported at the algorithm level in the NIST live table; it is not broken out by region.`;
+    } else if (colType === 'old_young') {
+      box.innerHTML = `
+        <strong>Oldest/Youngest FMR ratio</strong> — <span class="ratio-big">${ratio.toFixed(2)}×</span><br>
+        Age 65–99 enrollees produce ${ratio.toFixed(2)}× more false matches than age 20–35 enrollees on average.
+        Reported at the algorithm level in the NIST live table; not broken out by region.`;
+    }
+  }
+
+  // ── Legend ───────────────────────────────────────────────────────────────
   function buildLegend() {
     const bar = document.getElementById('legendBar');
     bar.innerHTML = '';
     for (let i = 0; i <= 30; i++) {
       const t = i / 30;
-      const logVal = -6 + t * 4.5;
+      const ratio = Math.pow(10, t * Math.log10(80));
       const seg = document.createElement('div');
       seg.style.flex = '1';
-      seg.style.background = cellColor(logVal);
+      seg.style.background = ratioColor(ratio);
       bar.appendChild(seg);
     }
   }
 
-  function buildControls() {
-    const ac = document.getElementById('algoControls');
-    ac.innerHTML = '';
-    ALGOS.forEach(a => {
-      const btn = document.createElement('button');
-      btn.className = 'ctrl-btn' + (a.id === selectedAlgo ? ' active' : '');
-      btn.textContent = a.label;
-      btn.setAttribute('aria-pressed', a.id === selectedAlgo ? 'true' : 'false');
-      btn.onclick = () => { selectedAlgo = a.id; buildControls(); render(); };
-      ac.appendChild(btn);
-    });
-
-    const sc = document.getElementById('sexControls');
-    sc.innerHTML = '';
-    [{ id: 'F', label: 'Female' }, { id: 'M', label: 'Male' }].forEach(s => {
-      const btn = document.createElement('button');
-      btn.className = 'ctrl-btn sex-btn' + (s.id === selectedSex ? ' active' : '');
-      btn.textContent = s.label;
-      btn.setAttribute('aria-pressed', s.id === selectedSex ? 'true' : 'false');
-      btn.onclick = () => { selectedSex = s.id; buildControls(); render(); };
-      sc.appendChild(btn);
-    });
-  }
-
-  function showTooltip(region, ageIdx, logVal) {
-    const fmr = fmrFromLog(logVal);
-    const baselineFmr = fmrFromLog(BASELINE_LOG);
-    const fold = baselineFmr > 0 && fmr > 0 ? (fmr / baselineFmr) : null;
-    const db10k = Math.round(10000 * fmr);
-    const r = REGIONS.find(x => x.id === region);
-
-    let foldStr, foldStyle;
-    if (fold === null) {
-      foldStr = 'near zero — better than baseline';
-      foldStyle = 'background:#EAF3DE;color:#3B6D11';
-    } else if (fold >= 1) {
-      foldStr = fold.toFixed(0) + '× worse than baseline';
-      foldStyle = fold > 50 ? 'background:#FCEBEB;color:#A32D2D' : fold > 5 ? 'background:#FAEEDA;color:#854F0B' : 'background:#EAF3DE;color:#3B6D11';
-    } else {
-      foldStr = (1 / fold).toFixed(1) + '× better than baseline';
-      foldStyle = 'background:#EAF3DE;color:#3B6D11';
-    }
-
-    document.getElementById('tooltip').innerHTML = `
-      <strong>${r.label} (${r.note}) &nbsp;·&nbsp; ${selectedSex === 'F' ? 'Female' : 'Male'} &nbsp;·&nbsp; age ${AGES[ageIdx]}</strong><br>
-      <span class="fmr-big">${fmrLabel(logVal)}</span>
-      <span class="fold-badge" style="${foldStyle}">${foldStr}</span><br>
-      <span style="font-size:12px;color:var(--text-secondary);">
-        In a database of 10,000: <strong>~${db10k} expected false match${db10k !== 1 ? 'es' : ''}</strong>.
-        Baseline is E. European male aged 35–50 (FMR ≈ 0.00004 → ~0 false matches per 10,000 searched).
-      </span>
-    `;
-  }
-
-  function render() {
-    const tbl = document.getElementById('heatmap');
-    tbl.innerHTML = '';
-    const data = DATA[selectedAlgo][selectedSex];
-
-    const header = document.createElement('tr');
-    const th0 = document.createElement('th');
-    th0.className = 'row-header';
-    th0.textContent = 'Region';
-    header.appendChild(th0);
-    AGES.forEach(a => {
-      const th = document.createElement('th');
-      th.textContent = 'Age ' + a;
-      header.appendChild(th);
-    });
-    tbl.appendChild(header);
-
-    REGIONS.forEach(region => {
-      const row = document.createElement('tr');
-      const tdLabel = document.createElement('td');
-      tdLabel.className = 'region-label';
-      tdLabel.innerHTML = region.label + '<br><span style="font-size:10px;font-weight:400;color:var(--text-tertiary);">' + region.note + '</span>';
-      row.appendChild(tdLabel);
-
-      const vals = data[region.id];
-      vals.forEach((logVal, ageIdx) => {
-        const td = document.createElement('td');
-        td.style.background = cellColor(logVal);
-        td.style.color = textColor(logVal);
-        const fmr = fmrFromLog(logVal);
-        td.textContent = logVal <= -6 ? '< 10⁻⁶' : fmr.toFixed(5);
-        td.setAttribute('aria-label', `${region.label}, ${selectedSex === 'F' ? 'female' : 'male'}, age ${AGES[ageIdx]}: FMR ${fmrLabel(logVal)}`);
-        td.onclick = () => showTooltip(region.id, ageIdx, logVal);
-        row.appendChild(td);
-      });
-
-      tbl.appendChild(row);
-    });
-
-    buildLegend();
-  }
-
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { render(); buildLegend(); });
-
-  buildControls();
-  render();
+  // ── Init ─────────────────────────────────────────────────────────────────
+  buildSummaryCards();
+  buildAlgoControls();
+  buildHeatmap();
 </script>
 </body>
 </html>
