@@ -403,7 +403,7 @@
       <strong>What this shows:</strong> Facial recognition algorithms produce false matches — cases where the system incorrectly claims two photos of different people show the same person.
       False match rates (FMR) vary substantially across demographic groups. This calculator applies the binomial approximation
       <span style="font-family: var(--font-mono); font-size: 12px;">FPIR ≈ N × FMR</span> (Grother, NISTIR 8429, Annex B, eq. 32)
-      to convert per-comparison error rates into expected false positive counts for a database of N people.
+      to convert per-comparison error rates into expected false positive counts for a database of N people of the same sex, age group, and region of birth as the person searched.
     </p>
     <p>
       <strong>Why it matters:</strong> In law enforcement or border control contexts, each false match is a potential wrongful investigation or detention.
@@ -459,6 +459,7 @@
     </p>
     <p style="margin-top: 0.5rem;">
       <strong>Limitation:</strong>
+      Each false match rate here describes comparisons between people of the same sex, age group and region of birth, so each estimate applies to a database made up entirely of that group. A mixed database requires cross-demographic rates (eqs. 33–35).
       This calculator uses the simplified binomial approximation FPIR ≈ N × FMR (Grother, NISTIR 8429, Annex B, eq. 32).
       Actual 1:N false positive identification rates depend additionally on cross-demographic FMR, database composition,
       and search volume (see NISTIR 8429 Annex B, eqs. 33–37).
