@@ -126,29 +126,22 @@
 
   <header>
     <div class="eyebrow">Structural analysis · Chapter 3: Facial Recognition as Racial Recognition</div>
-    <h1>Compounding harm: the closed feedback loop</h1>
+    <h1>Compounding harm: a proposed feedback loop</h1>
     <p class="subtitle">
-      Racially biased policing does not merely predate algorithmic surveillance — it actively produces the conditions
-      that make algorithmic surveillance more harmful. Click any node to see the supporting statistic and source.
+      This diagram sets out an argument that policing disparities and face recognition error disparities may reinforce one another. Click any node to see the supporting statistic and source.
     </p>
   </header>
 
   <div class="explainer">
-    <strong>What this shows:</strong> Each node in this loop is documented independently in the literature.
-    Together they form a self-reinforcing system: disparate policing produces skewed data, skewed data produces biased
-    algorithms, biased algorithms produce more false leads in over-policed communities, false leads produce more arrests,
-    more arrests produce more skewed data. The NIST FMR disparities documented in visualizations 1–4 are one node
-    in this loop — not a self-contained technical failure.
+    <strong>What this shows:</strong> A hypothesis assembled from separate findings. The sources document individual nodes; none of them tests the loop as a whole.
     <br><br>
-    <strong>Methodological note:</strong> Causal arrows represent relationships documented across multiple peer-reviewed
-    sources. This is not an experimentally established direct causal chain; it is a structural argument grounded in
-    documented co-occurrence and mechanism. See footer citations.
+    <strong>Reading the arrows:</strong> Solid arrows mark steps argued from the cited sources. Dashed arrows mark proposed links for which this page cites no direct evidence, including any link between mugshot databases, evaluation benchmarks and what algorithms learn.
   </div>
 
   <div class="diagram-wrap">
     <svg width="100%" viewBox="0 0 680 560" role="img">
-      <title>Compounding harm feedback loop diagram</title>
-      <desc>Six nodes arranged in a clockwise loop: racially biased policing leads to skewed mugshot databases, which become biased training data, which produces elevated false match rates for Black and Brown faces, which generates false investigative leads, which drives more stops and arrests, which feeds back into the first node. Two additional blue nodes show external data inputs: 641 million DMV photos and cannabis arrest disparity statistics.</desc>
+      <title>Proposed compounding harm feedback loop</title>
+      <desc>Six nodes in a clockwise loop: policing disparities, mugshot databases, evaluation benchmarks, false match rate differentials, false investigative leads, and further stops and arrests. Dashed arrows mark proposed links. Two further nodes show FBI-searchable photos and the marijuana arrest disparity.</desc>
 
       <defs>
         <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -156,14 +149,14 @@
         </marker>
       </defs>
 
-      <text x="340" y="22" text-anchor="middle" style="font-size:11px;font-weight:500;letter-spacing:0.06em;fill:#888780;font-family:-apple-system,sans-serif;text-transform:uppercase;">Feedback loop — click any node for source</text>
+      <text x="340" y="22" text-anchor="middle" style="font-size:11px;font-weight:500;letter-spacing:0.06em;fill:#888780;font-family:-apple-system,sans-serif;text-transform:uppercase;">Proposed loop — click any node for source</text>
 
       <!-- NODE 1: Racially biased policing -->
       <g class="node-btn" onclick="showCite(0)" aria-label="Racially biased policing node">
         <rect x="20" y="42" width="160" height="68" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
         <text x="100" y="66" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#791F1F;font-family:-apple-system,sans-serif;">Racially biased</text>
         <text x="100" y="82" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#791F1F;font-family:-apple-system,sans-serif;">policing</text>
-        <text x="100" y="100" text-anchor="middle" style="font-size:11px;fill:#A32D2D;font-family:-apple-system,sans-serif;">5× more stops</text>
+        <text x="100" y="100" text-anchor="middle" style="font-size:11px;fill:#A32D2D;font-family:-apple-system,sans-serif;">more police contacts</text>
       </g>
 
       <!-- FLOW 1 → 2 -->
@@ -176,26 +169,26 @@
         <rect x="260" y="42" width="160" height="68" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
         <text x="340" y="66" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#633806;font-family:-apple-system,sans-serif;">Skewed mugshot</text>
         <text x="340" y="82" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#633806;font-family:-apple-system,sans-serif;">databases</text>
-        <text x="340" y="100" text-anchor="middle" style="font-size:11px;fill:#854F0B;font-family:-apple-system,sans-serif;">56% Black/Latino</text>
+        <text x="340" y="100" text-anchor="middle" style="font-size:11px;fill:#854F0B;font-family:-apple-system,sans-serif;">likely overrepresentation</text>
       </g>
 
       <!-- FLOW 2 → 3 -->
-      <path d="M420 76 C462 76 462 76 500 76" fill="none" stroke="#854F0B" stroke-width="2" marker-end="url(#arr)" opacity="0.45"/>
-      <text x="460" y="68" text-anchor="middle" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">mirror</text>
-      <text x="460" y="90" text-anchor="middle" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">eval benchmarks</text>
+      <path d="M420 76 C462 76 462 76 500 76" stroke-dasharray="5 3" fill="none" stroke="#854F0B" stroke-width="2" marker-end="url(#arr)" opacity="0.45"/>
+      <text x="460" y="68" text-anchor="middle" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">proposed</text>
+      <text x="460" y="90" text-anchor="middle" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">link</text>
 
-      <!-- NODE 3: Biased training data -->
-      <g class="node-btn" onclick="showCite(2)" aria-label="Biased training data node">
+      <!-- NODE 3: Evaluation benchmarks -->
+      <g class="node-btn" onclick="showCite(2)" aria-label="Skewed evaluation benchmarks node">
         <rect x="500" y="42" width="160" height="68" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
         <text x="580" y="62" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#633806;font-family:-apple-system,sans-serif;">Skewed evaluation</text>
         <text x="580" y="78" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#633806;font-family:-apple-system,sans-serif;">benchmarks</text>
-        <text x="580" y="96" text-anchor="middle" style="font-size:11px;fill:#854F0B;font-family:-apple-system,sans-serif;">79–86% lighter-skinned benchmarks</text>
+        <text x="580" y="96" text-anchor="middle" style="font-size:11px;fill:#854F0B;font-family:-apple-system,sans-serif;">79–86% lighter-skinned</text>
       </g>
 
       <!-- FLOW 3 → 4 (down right side) -->
-      <path d="M580 110 C580 195 580 195 580 240" fill="none" stroke="#854F0B" stroke-width="2" marker-end="url(#arr)" opacity="0.45"/>
-      <text x="612" y="178" text-anchor="start" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">learns</text>
-      <text x="612" y="192" text-anchor="start" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">disparity</text>
+      <path d="M580 110 C580 195 580 195 580 240" stroke-dasharray="5 3" fill="none" stroke="#854F0B" stroke-width="2" marker-end="url(#arr)" opacity="0.45"/>
+      <text x="612" y="178" text-anchor="start" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">proposed</text>
+      <text x="612" y="192" text-anchor="start" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">link</text>
 
       <!-- NODE 4: Elevated FMR -->
       <g class="node-btn" onclick="showCite(3)" aria-label="Elevated false match rate node">
@@ -219,8 +212,8 @@
       </g>
 
       <!-- FLOW 5 → 6 -->
-      <path d="M260 274 C218 274 218 274 180 274" fill="none" stroke="#A32D2D" stroke-width="2" marker-end="url(#arr)" opacity="0.45"/>
-      <text x="220" y="266" text-anchor="middle" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">justify</text>
+      <path d="M260 274 C218 274 218 274 180 274" stroke-dasharray="5 3" fill="none" stroke="#A32D2D" stroke-width="2" marker-end="url(#arr)" opacity="0.45"/>
+      <text x="220" y="266" text-anchor="middle" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">may lead to</text>
       <text x="220" y="288" text-anchor="middle" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">more stops</text>
 
       <!-- NODE 6: More surveillance -->
@@ -228,7 +221,7 @@
         <rect x="20" y="240" width="160" height="68" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
         <text x="100" y="258" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#791F1F;font-family:-apple-system,sans-serif;">More stops,</text>
         <text x="100" y="274" text-anchor="middle" style="font-size:13px;font-weight:500;fill:#791F1F;font-family:-apple-system,sans-serif;">searches, arrests</text>
-        <text x="100" y="292" text-anchor="middle" style="font-size:10px;fill:#A32D2D;font-family:-apple-system,sans-serif;">cameras in Black neighborhoods</text>
+        <text x="100" y="292" text-anchor="middle" style="font-size:10px;fill:#A32D2D;font-family:-apple-system,sans-serif;">more search exposure</text>
       </g>
 
       <!-- FEEDBACK LOOP: 6 → 1 (left side, closing the loop) -->
@@ -237,23 +230,23 @@
       <text x="56" y="194" text-anchor="middle" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">mugshots</text>
 
       <!-- CENTER: loop label -->
-      <text x="340" y="174" text-anchor="middle" style="font-size:14px;font-weight:500;fill:#B4B2A9;font-family:-apple-system,sans-serif;">CLOSED</text>
+      <text x="340" y="174" text-anchor="middle" style="font-size:14px;font-weight:500;fill:#B4B2A9;font-family:-apple-system,sans-serif;">PROPOSED</text>
       <text x="340" y="192" text-anchor="middle" style="font-size:14px;font-weight:500;fill:#B4B2A9;font-family:-apple-system,sans-serif;">FEEDBACK</text>
       <text x="340" y="210" text-anchor="middle" style="font-size:14px;font-weight:500;fill:#B4B2A9;font-family:-apple-system,sans-serif;">LOOP</text>
 
       <!-- External inputs (blue) entering from bottom -->
       <path d="M340 378 L340 425" fill="none" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)" opacity="0.5"/>
 
-      <g class="node-btn" onclick="showCite(6)" aria-label="DMV and civil databases node">
+      <g class="node-btn" onclick="showCite(6)" aria-label="FBI-searchable photos node">
         <rect x="230" y="370" width="220" height="52" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
-        <text x="340" y="392" text-anchor="middle" style="font-size:12px;font-weight:500;fill:#0C447C;font-family:-apple-system,sans-serif;">DMV + civil databases</text>
-        <text x="340" y="410" text-anchor="middle" style="font-size:11px;fill:#185FA5;font-family:-apple-system,sans-serif;">641M+ photos · never arrested</text>
+        <text x="340" y="392" text-anchor="middle" style="font-size:12px;font-weight:500;fill:#0C447C;font-family:-apple-system,sans-serif;">FBI-searchable photos</text>
+        <text x="340" y="410" text-anchor="middle" style="font-size:11px;fill:#185FA5;font-family:-apple-system,sans-serif;">641M+ · incl. 21 state databases</text>
       </g>
 
       <g class="node-btn" onclick="showCite(7)" aria-label="Cannabis arrest disparity node">
         <rect x="230" y="454" width="220" height="52" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
         <text x="340" y="476" text-anchor="middle" style="font-size:12px;font-weight:500;fill:#0C447C;font-family:-apple-system,sans-serif;">Cannabis arrest disparity</text>
-        <text x="340" y="494" text-anchor="middle" style="font-size:11px;fill:#185FA5;font-family:-apple-system,sans-serif;">4× more likely · equal usage rates</text>
+        <text x="340" y="494" text-anchor="middle" style="font-size:11px;fill:#185FA5;font-family:-apple-system,sans-serif;">3.64× · comparable usage rates</text>
       </g>
 
       <text x="100" y="398" text-anchor="middle" style="font-size:10px;fill:#888780;font-family:-apple-system,sans-serif;">supporting</text>
@@ -269,7 +262,7 @@
       <rect x="464" y="428" width="12" height="12" rx="2" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
       <text x="482" y="439" style="font-size:11px;fill:#888780;font-family:-apple-system,sans-serif;">External input</text>
       <line x1="464" y1="462" x2="476" y2="462" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="4 2"/>
-      <text x="482" y="466" style="font-size:11px;fill:#888780;font-family:-apple-system,sans-serif;">Loop closes</text>
+      <text x="482" y="466" style="font-size:11px;fill:#888780;font-family:-apple-system,sans-serif;">Proposed link</text>
 
     </svg>
   </div>
@@ -293,17 +286,18 @@
       <a href="https://pages.nist.gov/frvt/html/frvt11.html" target="_blank" rel="noopener">pages.nist.gov/frvt/html/frvt11.html</a>.
       Grother, P. (2022). <em>NISTIR 8429: FRTE Part 8: Summarizing Demographic Differentials</em>.
       <a href="https://doi.org/10.6028/NIST.IR.8429" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.IR.8429</a>.
+      American Civil Liberties Union. (2020). <em>A tale of two countries: Racially targeted arrests in the era of marijuana reform</em>.
+      <a href="https://www.aclu.org/publications/tale-two-countries-racially-targeted-arrests-era-marijuana-reform" target="_blank" rel="noopener">aclu.org</a>.
+      American Civil Liberties Union. <em>More than a dozen wrongful arrests due to police reliance on facial recognition technology</em>.
+      <a href="https://www.aclu.org/news/privacy-technology/more-than-a-dozen-wrongful-arrests-due-to-police-reliance-on-facial-recognition-technology" target="_blank" rel="noopener">aclu.org</a>.
       U.S. Government Accountability Office. (2019, June 4). <em>Face Recognition Technology: DOJ and FBI Have Taken Some Actions in Response to GAO Recommendations to Ensure Privacy and Accuracy, But Additional Work Remains</em> (GAO-19-579T).
       <a href="https://www.gao.gov/products/gao-19-579t" target="_blank" rel="noopener">https://www.gao.gov/products/gao-19-579t</a>.
     </p>
     <p style="margin-top:0.5rem;">
       <strong>Methodological note:</strong>
-      Causal arrows represent relationships documented independently across multiple peer-reviewed sources.
-      This diagram illustrates a structural argument grounded in documented co-occurrence and mechanism,
-      not an experimentally established direct causal chain. Node statistics: 5× stop disparity (Hinton &amp; Cook, 2021);
-      56% incarceration share (Hinton &amp; Cook, 2021); 79–86% lighter-skinned evaluation benchmarks (Buolamwini &amp; Gebru, 2018);
+      The loop is a proposed structural argument, not an established causal chain. Dashed arrows mark links without direct evidence cited here. Node statistics: police contact disparity, qualitative (Hinton &amp; Cook, 2021, p. 272); likely mugshot database overrepresentation, qualitative (Garvie et al., 2016); 79–86% lighter-skinned evaluation benchmarks (Buolamwini &amp; Gebru, 2018);
       FMR disparity up to 3,304× for recognito_001 (NIST demographics table, updated 2025-03-05); 641M+ photo database (U.S. Government Accountability Office, GAO-19-579T, 2019);
-      4× cannabis arrest disparity (Hinton &amp; Cook, 2021).
+      3.64× marijuana possession arrest disparity (American Civil Liberties Union, 2020). An earlier version attributed 5×, 56% and 4× figures to Hinton and Cook; that article does not report them, and they have been removed.
     </p>
   </footer>
 
@@ -313,51 +307,51 @@
   const CITES = [
     {
       title: 'Racially biased policing',
-      stat: '5×',
-      body: 'Black people are five times more likely than white people to be stopped by police. Each stop is a potential arrest; each arrest produces a mugshot; each mugshot enters a database used to train or search facial recognition systems.',
+      stat: 'documented',
+      body: 'Hinton and Cook (p. 272) write that targeted police deployment in low-income neighborhoods meant Black residents tended to have more police contacts and longer criminal records than white residents, and were overrepresented in crime statistics. Their account is historical and gives no multiplier for present-day stops. The link from these records to mugshot databases is this diagram\'s argument.',
       source: 'Hinton, E., & Cook, D. (2021). The mass criminalization of Black Americans: A historical overview. Annual Review of Criminology, 4, 261–286.'
     },
     {
       title: 'Skewed mugshot databases',
-      stat: '56%',
-      body: 'Black and Latino individuals comprise 56% of the incarcerated population but only 32% of the U.S. population overall. Black faces are overrepresented in the mugshot databases used for facial recognition training and search. Georgetown Law\'s Perpetual Line-Up documented that Black faces are also overrepresented in the operational databases police use to run searches.',
-      source: 'Garvie, C., Bedoya, A., & Frankle, J. (2016). The Perpetual Line-Up. Georgetown Law Center on Privacy & Technology. / Hinton & Cook (2021).'
+      stat: 'likely',
+      body: 'Georgetown Law\'s Perpetual Line-Up reasons that because African Americans are disproportionately likely to be arrested, they will likely be overrepresented in mug shot-based face recognition databases. This is an expectation drawn from arrest patterns, not a measured share.',
+      source: 'Garvie, C., Bedoya, A., & Frankle, J. (2016). The perpetual line-up. Georgetown Law Center on Privacy & Technology. https://www.perpetuallineup.org/findings/racial-bias'
     },
     {
-      title: 'Biased evaluation benchmarks',
+      title: 'Skewed evaluation benchmarks',
       stat: '79–86%',
-      body: 'Buolamwini & Gebru (2018) used two publicly available evaluation benchmarks — IJB-A and Adience — to test commercial gender classification systems. Those benchmarks were 79.6% and 86.2% lighter-skinned respectively. The finding was that systems performed less accurately on darker-skinned subjects when evaluated against these benchmarks. IJB-A and Adience are evaluation datasets, not training sets; the study did not establish that commercial vendors trained on them.',
+      body: 'Buolamwini and Gebru (2018) found that two facial analysis benchmarks, IJB-A and Adience, were 79.6% and 86.2% lighter-skinned. They then built a more balanced set, the Pilot Parliaments Benchmark, and used it to evaluate three commercial gender classification systems. Darker-skinned females were the most misclassified group. The study concerns gender classification, not identity matching, and does not show what any system was trained on.',
       source: 'Buolamwini, J., & Gebru, T. (2018). Gender Shades: Intersectional accuracy disparities in commercial gender classification. Proceedings of Machine Learning Research, 81, 1–15.'
     },
     {
       title: 'Elevated FMR for Black and Brown faces',
       stat: 'documented',
-      body: 'NIST FRTE testing documents false match rate disparities between Eastern European males aged 35–50 and West African females aged 65–99 For recognito_001, NIST reports a 3,304-fold ratio between the highest and lowest false match rates (table updated 2025-03-05). West African women aged 65–99 are the highest-FMR group for 643 of 669 algorithms (96.1%) in the table updated 2026-11-06.',
+      body: 'NIST FRTE testing documents false match rate disparities between Eastern European males aged 35–50 and West African females aged 65–99. For recognito_001, NIST reports a 3,304-fold ratio between the highest and lowest false match rates (table updated 2025-03-05). West African women aged 65–99 are the highest-FMR group for 643 of 669 algorithms (96.1%) in the table updated 2026-11-06.',
       source: 'National Institute of Standards and Technology. FRTE demographics table (updated 2025-03-05), https://pages.nist.gov/frvt/html/frvt_demographics.html; FRTE 1:1 Verification table (updated 2026-11-06), https://pages.nist.gov/frvt/html/frvt11.html.'
     },
     {
       title: 'False investigative leads and wrongful arrests',
       stat: '≥3 documented',
       body: 'Robert Williams (2020, Detroit), Michael Oliver (2019, Detroit), and Nijeer Parks (2019, New Jersey) were each wrongfully arrested after facial recognition algorithms produced false matches against surveillance or evidence photos. In each case the system matched the subject to a photo of a different person. All three are Black men.',
-      source: 'Kashmir Hill (2020). Wrongfully Accused by an Algorithm. The New York Times. / American Civil Liberties Union case documentation (2020–2021).'
+      source: 'American Civil Liberties Union. More than a dozen wrongful arrests due to police reliance on facial recognition technology. https://www.aclu.org/news/privacy-technology/more-than-a-dozen-wrongful-arrests-due-to-police-reliance-on-facial-recognition-technology'
     },
     {
-      title: 'More surveillance in Black neighborhoods',
-      stat: 'documented',
-      body: 'Georgetown Law\'s Perpetual Line-Up documented that police surveillance cameras are disproportionately installed in Black and Brown neighborhoods, increasing the likelihood these communities are scanned and selected by facial recognition algorithms. Higher search volume for a demographic group directly increases the expected number of false positive identifications for that group (NISTIR 8429, Annex B, eq. 36).',
-      source: 'Garvie, C., Bedoya, A., & Frankle, J. (2016). The Perpetual Line-Up. Georgetown Law Center on Privacy & Technology. perpetuallineup.org.'
+      title: 'More search exposure',
+      stat: 'argued',
+      body: 'Georgetown Law\'s Perpetual Line-Up notes that African Americans are disproportionately likely to be arrested, so police face recognition may be overused on a group on which it underperforms. In NIST\'s model, the expected number of false positives for a group rises with the number of searches made with probes from that group (NISTIR 8429, Annex B, eq. 36).',
+      source: 'Garvie, C., Bedoya, A., & Frankle, J. (2016). The perpetual line-up. https://www.perpetuallineup.org/findings/racial-bias / Grother, P. (2022). NISTIR 8429. https://doi.org/10.6028/NIST.IR.8429'
     },
     {
-      title: 'DMV and civil photo databases',
+      title: 'FBI-searchable photo databases',
       stat: '641M+',
-      body: 'The FBI alone has access to over 641 million facial recognition images through partnerships with state Department of Motor Vehicle databases from at least 21 states. Most of these photographs were collected for civil purposes — driver\'s licenses, passports — but are searched when investigating crimes. People who were never arrested, never charged, and never convicted enter the searchable pool.',
+      body: 'The U.S. Government Accountability Office reported in 2019 that the FBI\'s face recognition office could search databases holding more than 641 million photos, a total that includes 21 state databases.',
       source: 'U.S. Government Accountability Office. (2019, June 4). Face Recognition Technology: DOJ and FBI Have Taken Some Actions in Response to GAO Recommendations to Ensure Privacy and Accuracy, But Additional Work Remains (GAO-19-579T). https://www.gao.gov/products/gao-19-579t'
     },
     {
       title: 'Cannabis arrest disparity',
-      stat: '4×',
-      body: 'Cannabis use rates are roughly equal across racial groups, but Black people are nearly four times more likely to be arrested for marijuana possession. These arrests produce mugshots that enter training and search databases, reinforcing the algorithmic disparity with data generated by a racially skewed enforcement pattern — not by different underlying behavior.',
-      source: 'Hinton, E., & Cook, D. (2021). The mass criminalization of Black Americans: A historical overview. Annual Review of Criminology, 4, 261–286.'
+      stat: '3.64×',
+      body: 'The ACLU reports that Black people are 3.64 times more likely than white people to be arrested for marijuana possession, despite comparable usage rates. Arrests of this kind can add photographs to police databases; the report figure does not measure that effect.',
+      source: 'American Civil Liberties Union. (2020). A tale of two countries: Racially targeted arrests in the era of marijuana reform. https://www.aclu.org/publications/tale-two-countries-racially-targeted-arrests-era-marijuana-reform'
     },
   ];
 
